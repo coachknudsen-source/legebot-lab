@@ -38,7 +38,13 @@ except Exception:  # lokalt uden numba: samme kode, bare langsommere
         return lambda f: f
 
 # ----------------------------------------------------------------------------- indstillinger
-MOENTER = ['BTC', 'ETH', 'SOL', 'XRP', 'ADA', 'DOGE', 'LINK', 'DOT', 'AVAX', 'LTC', 'BCH', 'ATOM', 'UNI', 'AAVE', 'TRX']
+MOENTER = ['BTC', 'ETH', 'SOL', 'XRP', 'ADA', 'DOGE', 'LINK', 'DOT', 'AVAX', 'LTC', 'BCH', 'ATOM', 'UNI', 'AAVE', 'TRX',
+           'BNB', 'NEAR', 'FIL', 'ETC', 'XLM', 'ICP', 'APT', 'ARB', 'OP', 'INJ', 'SUI', 'SEI', 'TIA', 'HBAR', 'VET',
+           'ALGO', 'SAND', 'MANA', 'AXS', 'CRV', 'LDO', 'RUNE', 'EGLD', 'THETA', 'GALA']   # mønter med under ~2 års data springes over
+OI_MOENTER = 15         # open interest og long/short-forhold hentes for de første 15 mønter (de seneste 2 år)
+OI_AAR = 2
+TIDSBUDGET = int(os.environ.get('LAB_TIDSBUDGET', 4 * 3600))   # GitHub stopper efter 6 timer: permutationerne stopper her
+MAKS_SAMME = 3          # porteføljeregel som i botten: højst 3 positioner i samme retning ad gangen (kryptoer følges tæt)
 AAR = 4
 GEBYR_M = 0.0002        # WEEX futures maker-gebyr (limit-ordre, der hviler i ordrebogen)
 GEBYR_T = 0.0008        # WEEX futures taker-gebyr (markedsordre, fx stop-loss)
@@ -76,13 +82,18 @@ SETUPS = {
             ide='Når funding har været ekstremt høj i et par dage, shortes mønten. Shorten modtager funding, mens den holdes.',
             hvorfor='Ekstrem høj funding betyder, at for mange har købt med gearing. Den slags positioner bliver ofte tvunget ud, og imens betaler de lange shorterne.',
             betaler='Gearede købere, der betaler funding og bliver tvunget ud, når kursen vender.'),
+    6: dict(navn='Trængsel (mod de gearede)', regime='traengsel', kode='traengsel', bottype='traengsel',
+            ide='Når usædvanligt mange konti er long (long/short-forhold i top 5–10 % af de seneste 90 dage) og open interest stiger, shortes mønten – og omvendt, når usædvanligt mange er short.',
+            hvorfor='Når mange har bygget den samme gearede position op, er der få tilbage til at drive kursen videre, og et lille fald kan tvinge dem ud i kæde.',
+            betaler='Gearede tradere på den overfyldte side, der bliver likvideret eller må lukke med tab.'),
 }
 GITTER = dict(lb=[10, 20, 40], stopATR=[0.5, 1.0], tp1R=[1.5, 2.0, 2.5], volF=[1.2, 1.5], limitATR=[0.0, 0.25], btcF=[0, 1])
 GITTER_DAG = dict(N=[20, 55], M=[10, 20], stopATR=[2.0, 3.0], btcF=[0, 1])
 GITTER_MOM = dict(L=[14, 30, 60], K=[7, 14], k=[2, 3], kort=[0, 1])
 GITTER_FUND = dict(thr=[0.0003, 0.0006], A=[1, 3], H=[3, 7], stopATR=[2.0, 3.0])
-GITTERE = {0: GITTER, 1: GITTER, 2: GITTER, 3: GITTER_DAG, 4: GITTER_MOM, 5: GITTER_FUND}
-NYE = ('momentum', 'funding')   # regimer, som botten endnu ikke kan handle
+GITTER_OI = dict(q=[0.90, 0.95], A=[3, 7], H=[3, 7], stopATR=[2.0, 3.0])
+GITTERE = {0: GITTER, 1: GITTER, 2: GITTER, 3: GITTER_DAG, 4: GITTER_MOM, 5: GITTER_FUND, 6: GITTER_OI}
+NYE = ('momentum', 'funding', 'traengsel')   # regimer, som botten endnu ikke kan handle
 POS_MOM = 0.05                  # momentum: 5 % af formuen pr. position (højst 6 positioner = 30 %)
 DATAMAPPE = 'data'
 
@@ -180,6 +191,67 @@ def hent_funding(moent, aar=AAR):
     return df.reset_index(drop=True)
 
 
+def hent_metrics(moent, aar=OI_AAR):
+    """Open interest og long/short-forhold (5-minutters, Binance Vision daglige filer) for de seneste 'aar' år.
+    Returnerer DataFrame(t, oi, ls) eller None. Hentes parallelt og gemmes, så kun nye dage hentes."""
+    from concurrent.futures import ThreadPoolExecutor
+    os.makedirs(DATAMAPPE, exist_ok=True)
+    sym = moent + 'USDT'
+    fil = os.path.join(DATAMAPPE, sym + '_metrics.csv.gz')
+    mangler_fil = os.path.join(DATAMAPPE, sym + '_metrics_mangler.txt')   # dage uden fil hos Binance: prøv ikke igen
+    gl = pd.read_csv(fil) if os.path.exists(fil) else pd.DataFrame(columns=['t', 'oi', 'ls'])
+    have = set(pd.to_datetime(gl['t'], unit='s').dt.strftime('%Y-%m-%d').unique()) if len(gl) else set()
+    mangler = set(open(mangler_fil).read().split()) if os.path.exists(mangler_fil) else set()
+    nu = _nu()
+    dage = [(nu - dt.timedelta(days=k)).strftime('%Y-%m-%d') for k in range(2, int(365 * aar))]
+    nye = [d for d in dage if d not in have and d not in mangler]
+
+    def en(ds):
+        b = _hent(f'https://data.binance.vision/data/futures/um/daily/metrics/{sym}/{sym}-metrics-{ds}.zip')
+        if not b:
+            return ds, None
+        try:
+            z = zipfile.ZipFile(io.BytesIO(b))
+            f = pd.read_csv(z.open(z.namelist()[0]))
+            kol = {c.lower(): c for c in f.columns}
+            tid = pd.to_datetime(f[kol['create_time']], utc=True)
+            t = ((tid - pd.Timestamp('1970-01-01', tz='UTC')) // pd.Timedelta(seconds=1)).astype(np.int64)
+            return ds, pd.DataFrame(dict(t=t.values, oi=f[kol['sum_open_interest_value']].astype(float).values,
+                                         ls=f[kol['count_long_short_ratio']].astype(float).values))
+        except Exception:
+            return ds, None
+    dele = [gl]
+    if nye:
+        with ThreadPoolExecutor(16) as ex:
+            for ds, d in ex.map(en, nye):
+                if d is not None and len(d):
+                    dele.append(d)
+                elif ds < (nu - dt.timedelta(days=5)).strftime('%Y-%m-%d'):
+                    mangler.add(ds)
+        with open(mangler_fil, 'w') as fh:
+            fh.write(' '.join(sorted(mangler)))
+    df = pd.concat([x for x in dele if len(x)], ignore_index=True) if any(len(x) for x in dele) else None
+    if df is None or not len(df):
+        return None
+    df = df.dropna().drop_duplicates('t').sort_values('t')
+    df = df[df['t'] >= int((nu - dt.timedelta(days=int(365 * aar))).replace(tzinfo=UTC).timestamp())]
+    df.to_csv(fil, index=False, compression='gzip')
+    return df.reset_index(drop=True)
+
+
+def saet_metrics(df, mdf):
+    """Kolonnerne oi og ls i hvert 15-minutters lys = seneste måling, der var kendt, da lyset lukkede (ellers NaN)."""
+    df = df.copy()
+    if mdf is None or not len(mdf):
+        df['oi'] = np.nan; df['ls'] = np.nan
+        return df
+    luk = pd.DataFrame(dict(k=(df['t'].values + 900).astype(np.int64)))
+    m = mdf.rename(columns={'t': 'k'}).astype(dict(k=np.int64)).sort_values('k')
+    ud = pd.merge_asof(luk, m, on='k', direction='backward', tolerance=3600)
+    df['oi'] = ud['oi'].values; df['ls'] = ud['ls'].values
+    return df
+
+
 def saet_funding(df, fdf):
     """Kolonnen f = funding, der betales i hvert 15-minutters lys (positiv: lange betaler). Uden data: 0,01 % hver 8. time."""
     t = df['t'].values
@@ -207,6 +279,17 @@ def syntetisk(moent, n=int(os.environ.get('LAB_N', 35040)), seed=0):
     v = rng.gamma(2, 500, n) * (1 + 2 * (rng.random(n) < 0.06))
     t = (1640995200 + 900 * np.arange(n)).astype(np.int64)
     return pd.DataFrame(dict(t=t, o=o, h=h, l=l, c=c, v=v))
+
+
+def syntetisk_metrics(moent, n=int(os.environ.get('LAB_N', 35040))):
+    """Kunstige 5-minutters målinger af open interest og long/short-forhold til test uden internet."""
+    import zlib
+    rng = np.random.default_rng(zlib.crc32(moent.encode()) + 7)
+    m = n * 3
+    t = 1640995200 + 300 * np.arange(1, m + 1)
+    ls = np.exp(np.cumsum(rng.normal(0, 0.002, m)) - np.linspace(0, 0, m)) * 1.5
+    oi = 1e8 * np.exp(np.cumsum(rng.normal(0, 0.001, m)))
+    return pd.DataFrame(dict(t=t.astype(np.int64), oi=oi, ls=ls))
 
 
 # ----------------------------------------------------------------------------- indikatorer (som i botten)
@@ -318,6 +401,20 @@ def forbered(df, btc=None):
                atr=pd.Series(trd).rolling(20).mean().fillna(0).values.astype(np.float64))
     di = np.clip(np.searchsorted(t, dag['slut'] - 900, side='left'), 0, len(t) - 1)   # dagens sidste 15-min-lys
     dag['btc'] = btcreg[di]; dag['fcum'] = fcum[di]
+    # trængsel: long/short-forholdets placering blandt de seneste 90 dage og ændringen i open interest
+    if 'ls' in df and np.isfinite(df['ls'].values).any():
+        g = (df['t'] // 86400).values
+        lsd = pd.Series(df['ls'].values).groupby(g).mean()
+        dagnr = (dag['t'] // 86400)
+        ls = lsd.reindex(dagnr).values.astype(np.float64)
+        oi = df['oi'].values[di].astype(np.float64)
+        dag['lsrank'] = pd.Series(ls).rolling(90, min_periods=60).rank(pct=True).values.astype(np.float64)
+        for A in GITTER_OI['A']:
+            dag[f'oichg{A}'] = (oi / pd.Series(oi).shift(A).values - 1).astype(np.float64)
+    else:
+        dag['lsrank'] = np.full(len(dag['c']), np.nan)
+        for A in GITTER_OI['A']:
+            dag[f'oichg{A}'] = np.full(len(dag['c']), np.nan)
     return dict(dag=dag, btcreg=btcreg, fcum=fcum, o=o, h=h, l=l, c=c, v=v, t=t, reg=reg, atr15=pd.Series(true_range(h, l, c)).rolling(14).mean().values,
                 ema21=ema(c, 21), rsi=rsi(c), vwap=vwap, vavg=vavg, atr4=atr4, shL=shL, shK=shK, shT=shT,
                 slL=slL, slK=slK, slT=slT, mins=mins, maks=maks)
@@ -586,6 +683,51 @@ def _simuler_funding(o, h, l, c, atrd, fcum, thr, A, H, stopATR, start, slut, gt
     return ud_ind[:m], ud_ud[:m], ud_pnl[:m], ud_dir[:m]
 
 
+@njit(cache=True)
+def _simuler_traengsel(o, h, l, c, atrd, fcum, lsrank, oichg, q, H, stopATR, start, slut, gt, slip, risiko, makspos):
+    """Trængsel: på et AFSLUTTET dagslys med lsrank ≥ q og stigende open interest → short; lsrank ≤ 1−q og stigende
+    open interest → long. Indgang på næste dags åbning, ud efter H dage på åbningen eller ved stoppet."""
+    n = len(c)
+    ud_ind = np.empty(n, np.int64); ud_ud = np.empty(n, np.int64); ud_pnl = np.empty(n); ud_dir = np.empty(n, np.int8)
+    m = 0
+    i = max(start, 21)
+    while i < min(slut, n - 1):
+        r = lsrank[i]; oc = oichg[i]; a = atrd[i]
+        d = 0
+        if r == r and oc == oc and oc > 0:
+            if r >= q: d = -1
+            elif r <= 1 - q: d = 1
+        if d == 0 or not (a > 0):
+            i += 1
+            continue
+        e = i + 1
+        fill = o[e] * (1 + d * slip)
+        stop = fill - d * stopATR * a
+        frac = risiko / (abs(fill - stop) / fill)
+        if frac > makspos: frac = makspos
+        pnl = -frac * gt
+        j = e; slutj = -1; fslut = -1
+        while j < n:
+            if (l[j] <= stop) if d == 1 else (h[j] >= stop):
+                px = stop * (1 - d * slip)
+                px = min(px, o[j]) if d == 1 else max(px, o[j])
+                pnl += frac * (d * (px / fill - 1) - gt)
+                slutj = j; fslut = j; break
+            if j >= e + H - 1 and j + 1 < n:
+                px = o[j + 1] * (1 - d * slip)
+                pnl += frac * (d * (px / fill - 1) - gt)
+                slutj = j + 1; fslut = j; break
+            j += 1
+        if slutj < 0:
+            pnl += frac * (d * (c[n - 1] / fill - 1) - gt)
+            slutj = n - 1; fslut = n - 1
+        pnl -= frac * d * (fcum[fslut] - fcum[e - 1])
+        ud_ind[m] = e; ud_ud[m] = slutj; ud_pnl[m] = pnl; ud_dir[m] = d
+        m += 1
+        i = slutj + 1
+    return ud_ind[:m], ud_ud[:m], ud_pnl[:m], ud_dir[:m]
+
+
 def momentum_handler(FS, p, fra_t=None, til_t=None):
     """Ugentlig momentum på tværs af mønterne. Signal på AFSLUTTEDE dagslys, indgang og udgang på åbningen
     (markedsordrer). Returnerer [(udgangstid, pnl)] – én post pr. position."""
@@ -628,6 +770,19 @@ G = globals()
 def simuler(F, setup, p, start=0, slut=None):
     """start/slut er indeks i 15-minutters lysene. Returnerer indeks i 15-minutters lysene (dagstrend omregnes)."""
     slut = len(F['c']) if slut is None else slut
+    if setup == 6:
+        D = F['dag']
+        if len(D['c']) < 30:
+            z = np.zeros(0, np.int64); return z, z, np.zeros(0), np.zeros(0, np.int8)
+        t0 = F['t'][start] if start < len(F['t']) else F['t'][-1] + 900
+        t1 = F['t'][slut - 1] + 900 if slut > 0 else 0
+        ds = int(np.searchsorted(D['slut'], t0 + 1, side='left'))
+        de = int(np.searchsorted(D['slut'], t1, side='right'))
+        ind, ud, pnl, d = _simuler_traengsel(D['o'], D['h'], D['l'], D['c'], D['atr'], D['fcum'], D['lsrank'], D[f"oichg{int(p['A'])}"],
+                                             float(p['q']), int(p['H']), float(p['stopATR']), ds, de, G['GEBYR_T'], G['SLIP'], RISIKO, MAKS_POS)
+        til15 = np.clip(np.searchsorted(F['t'], D['slut'][ud] - 900, side='left'), 0, len(F['t']) - 1)
+        fra15 = np.clip(np.searchsorted(F['t'], D['t'][ind], side='left'), 0, len(F['t']) - 1)
+        return fra15, til15, pnl, d
     if setup == 5:
         D = F['dag']
         if len(D['c']) < 30:
@@ -741,8 +896,9 @@ def permuter(df, rng, fra=0, til=None):
     no = nc - np.where(np.arange(len(df)) > fra, rc2, rc)
     no[:fra + 1] = lo[:fra + 1]
     ud = pd.DataFrame(dict(t=df['t'].values, o=np.exp(no), h=np.exp(no + rh2), l=np.exp(no + rl2), c=np.exp(nc), v=v2))
-    if 'f' in df:
-        ud['f'] = df['f'].values
+    for k in ('f', 'oi', 'ls'):       # funding og positionsdata blandes ikke: de står fast, mens kurserne blandes
+        if k in df:
+            ud[k] = df[k].values
     return ud
 
 
@@ -757,13 +913,34 @@ def varianter(setup=0):
 def koer_alle(FS, setup, p, fra_t=None, til_t=None):
     if setup == 4:
         return momentum_handler(FS, p, fra_t, til_t)
-    hs = []
+    alle = []
     for F in FS:
         a = 0 if fra_t is None else int(np.searchsorted(F['t'], fra_t))
         b = len(F['t']) if til_t is None else int(np.searchsorted(F['t'], til_t))
         ind, ud, pnl, d = simuler(F, setup, p, a, b)
-        hs += [(int(F['t'][x]), float(y)) for x, y in zip(ud, pnl)]
-    return hs
+        alle += [(int(F['t'][x]), int(F['t'][y]), int(r), float(z)) for x, y, z, r in zip(ind, ud, pnl, d)]
+    return portefoelje(alle)
+
+
+def portefoelje(alle, maks=None):
+    """Porteføljeregel som i botten: én pengekasse og højst MAKS_SAMME åbne positioner i samme retning på tværs
+    af mønterne. Signaler tages i tidsorden; et signal, der ville give en 4. position i samme retning, springes over.
+    alle: [(indgangstid, udgangstid, retning, pnl)] → [(udgangstid, pnl)]."""
+    maks = MAKS_SAMME if maks is None else maks
+    if not maks:
+        return [(u, z) for _, u, _, z in alle]
+    import heapq
+    aabne = {1: [], -1: []}        # udgangstider for åbne positioner pr. retning
+    ud = []
+    for ind, udt, r, z in sorted(alle, key=lambda x: (x[0], x[1])):
+        k = aabne[1 if r > 0 else -1]
+        while k and k[0] <= ind:
+            heapq.heappop(k)
+        if len(k) >= maks:
+            continue
+        heapq.heappush(k, udt)
+        ud.append((udt, z))
+    return ud
 
 
 def optimer(FS, setup, fra_t=None, til_t=None, VAR=None):
@@ -804,7 +981,8 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
         h_ = [dict(lb=20, stopATR=0.5, tp1R=2.0, volF=1.5, limitATR=0.0, btcF=1), dict(lb=20, stopATR=0.5, tp1R=2.0, volF=1.2, limitATR=0.0, btcF=0), dict(lb=10, stopATR=0.5, tp1R=2.0, volF=1.5, limitATR=0.25, btcF=1)]
         VARS = {0: h_, 1: h_, 2: h_, 3: [dict(N=20, M=10, stopATR=2.0, btcF=1), dict(N=55, M=20, stopATR=3.0, btcF=0)],
                 4: [dict(L=14, K=7, k=2, kort=1), dict(L=30, K=7, k=2, kort=0)],
-                5: [dict(thr=0.00005, A=1, H=3, stopATR=2.0), dict(thr=0.00005, A=3, H=7, stopATR=3.0)]}
+                5: [dict(thr=0.00005, A=1, H=3, stopATR=2.0), dict(thr=0.00005, A=3, H=7, stopATR=3.0)],
+                6: [dict(q=0.90, A=3, H=3, stopATR=2.0), dict(q=0.95, A=7, H=7, stopATR=3.0)]}
     rng = np.random.default_rng(42)
     aar, kvartal = 365 * 86400, 91 * 86400
     folder, t = [], t_start + aar
@@ -850,7 +1028,12 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
     n2 = 8 if hurtig else (perms_grundig if grundig else perms)
     n4 = 8 if hurtig else perms
     log(f"\nPermutationstest: {n2} in-sample ({'optimeret forfra' if grundig else 'faste indstillinger'}) + {n4} walk-forward ...")
+    stoppet = None
     for k in range(max(n2, n4)):
+        if time.time() - t0 > TIDSBUDGET:
+            stoppet = k
+            log(f"  Tidsbudgettet er brugt efter {k} permutationer – p-værdierne regnes på dem.")
+            break
         if k < n2:
             PF = [forbered(permuter(df, rng, 0, int(np.searchsorted(df['t'].values, is_slut))), BTCS[i]) for i, df in enumerate(DFS)]
             for setup, I in info.items():
@@ -870,6 +1053,8 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
         if (k + 1) % 100 == 0:
             log(f"  {k + 1} permutationer · {round(time.time() - t0)} sek.")
 
+    if stoppet is not None:
+        n2, n4 = min(n2, stoppet), min(n4, stoppet)
     resultat = {}
     for setup, I in info.items():
         S, wf_nt, bh_wf, bh_is = I['S'], I['wf_nt'], I['bh_wf'], I['bh_is']
@@ -929,6 +1114,11 @@ def regler_tekst(setup, p):
                     stop='Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.',
                     exit=f"Efter {p['K']} dage på åbningen.",
                     stoerrelse=f"Testet med {round(POS_MOM*100)} % af formuen pr. position.")
+    if setup == 6:
+        return dict(indgang=f"Long/short-forholdet er i top {round((1-p['q'])*100)} % af de seneste 90 dage, og open interest er steget de seneste {p['A']} dage: short. I bund {round((1-p['q'])*100)} %: long. Markedsordre på næste dags åbning.",
+                    stop=f"{p['stopATR']} × ATR(20 dage) fra indgangen.",
+                    exit=f"Efter {p['H']} dage på åbningen, eller når stoppet rammes.",
+                    stoerrelse=st + ' Data findes kun for de seneste 2 år og de 15 største mønter.')
     if setup == 5:
         return dict(indgang=f"Gennemsnitlig funding over de seneste {p['A']} dage er over {p['thr']*100:.2f} % pr. 8 timer: short på næste dags åbning (markedsordre).",
                     stop=f"{p['stopATR']} × ATR(20 dage) over indgangen.",
@@ -970,12 +1160,13 @@ def rapport(res, moenter, kilde):
          f"Genereret {res['genereret']} · data {res['periode']['fra']} til {res['periode']['til']} (in-sample til {res['periode']['in_sample_til']}) · kilde: {kilde} · markeder: {', '.join(moenter)}",
          f"Permutationstest: {'grundig (søndag)' if res['grundig'] else 'nat'} · kørselstid {res['tid_sek']} sek.", '',
          'Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel, efter WEEX-gebyrer (maker 0,02 %, taker 0,08 %), prisforskel og funding. '
-         'Købt og holdt er lige vægtet og kun i de perioder, hvor markedet var i regimet.', '']
-    for reg in ['bull', 'flat', 'bear', 'trend', 'momentum', 'funding']:
+         'Købt og holdt er lige vægtet og kun i de perioder, hvor markedet var i regimet. '
+         f'Porteføljeregel som i botten: højst {MAKS_SAMME} åbne positioner i samme retning ad gangen på tværs af mønterne.', '']
+    for reg in ['bull', 'flat', 'bear', 'trend', 'momentum', 'funding', 'traengsel']:
         kort = res['regimer'].get(reg, [])
         if not kort:
             continue
-        L.append(f"## Regime: {dict(bull='bullish', flat='flat', bear='bearish', trend='alle (dagstrend)', momentum='NY IDÉ: ugentlig momentum', funding='NY IDÉ: funding-short')[reg]}")
+        L.append(f"## Regime: {dict(bull='bullish', flat='flat', bear='bearish', trend='alle (dagstrend)', momentum='NY IDÉ: ugentlig momentum', funding='NY IDÉ: funding-short', traengsel='NY IDÉ: trængsel (open interest og long/short)')[reg]}")
         if reg in NYE:
             L.append('*Ny idé under afprøvning. Legebotten handler den ikke endnu – består den alle 4 tests, skal den bygges ind i botten først.*')
             if not kort[0]['bestaaet']:
@@ -1032,13 +1223,20 @@ def main():
     hurtig = '--hurtig' in a
     moenter = MOENTER[:3] if hurtig else MOENTER
     if '--syntetisk' in a:
-        DFS = [saet_funding(syntetisk(m), None) for m in moenter]; kilde = 'kunstige testkurser (IKKE rigtige)'
+        DFS = [saet_metrics(saet_funding(syntetisk(m), None), syntetisk_metrics(m)) for m in moenter]; kilde = 'kunstige testkurser (IKKE rigtige)'
     else:
         DFS, ok = [], []
         for m in moenter:
             df = hent_data(m)
-            if df is not None and len(df) > 20000:
-                DFS.append(saet_funding(df, hent_funding(m))); ok.append(m)
+            if df is not None and len(df) > 70000:      # mindst ~2 års 15-minutters lys
+                df = saet_funding(df, hent_funding(m))
+                mdf = None
+                if len(ok) < OI_MOENTER:
+                    try:
+                        mdf = hent_metrics(m)
+                    except Exception as e:
+                        print(f"Ingen open interest for {m}: {e}")
+                DFS.append(saet_metrics(df, mdf)); ok.append(m)
             else:
                 print(f"Springer {m} over – for lidt data")
         moenter = ok; kilde = 'Binance Vision USDT-M futures (15-minutters lys og rigtig funding) som stedfortræder for WEEX'

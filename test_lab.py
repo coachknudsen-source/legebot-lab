@@ -68,3 +68,15 @@ a = [(x, y, round(z, 10)) for x, y, z in zip(i1, u1, p1) if y < 40000 - 700]
 b = [(x, y, round(z, 10)) for x, y, z in zip(i2, u2, p2) if y < 40000 - 700]
 ok(len(a) > 0 and a == b, f'funding-short: samme handler når fremtiden fjernes ({len(a)} handler)')
 ok(p1.min() > -0.02, f'funding-short: største tab pr. handel {p1.min():+.4f} (ca. −1 % risiko)')
+# 5) porteføljeregel: højst 3 åbne i samme retning
+h = lab.portefoelje([(0, 10, 1, .01), (1, 10, 1, .01), (2, 10, 1, .01), (3, 10, 1, .01), (4, 10, -1, .01), (10, 20, 1, .01)])
+ok(len(h) == 5, f'porteføljeregel: 4. lange position springes over, short og senere lang tages ({len(h)} af 6)')
+# 6) trængsel: ingen snyd med fremtiden
+dm = [lab.saet_metrics(d, lab.syntetisk_metrics(m, n=60000)) for d, m in zip(dfs[:2], lab.MOENTER[:2])]
+Fa = lab.forbered(dm[0]); Fb2 = lab.forbered(dm[0].iloc[:40000].copy())
+pt = dict(q=0.90, A=3, H=3, stopATR=2.0)
+i1, u1, p1, _ = lab.simuler(Fa, 6, pt); i2, u2, p2, _ = lab.simuler(Fb2, 6, pt)
+a = [(x, y, round(z, 10)) for x, y, z in zip(i1, u1, p1) if y < 40000 - 700]
+b = [(x, y, round(z, 10)) for x, y, z in zip(i2, u2, p2) if y < 40000 - 700]
+ok(len(a) > 0 and a == b, f'trængsel: samme handler når fremtiden fjernes ({len(a)} handler)')
+ok(np.isnan(lab.forbered(lab.saet_metrics(dfs[0], None))['dag']['lsrank']).all(), 'trængsel: uden data ingen signaler')
