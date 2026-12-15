@@ -52,3 +52,19 @@ a_ = lab.simuler(F, 3, pd_); b_ = lab.simuler(Fh, 3, pd_)
 lang = a_[3] == 1
 ok(len(a_[2]) == len(b_[2]) and (b_[2][lang] < a_[2][lang]).all() and (b_[2][~lang] > a_[2][~lang]).all(), 'funding trækkes fra lange og lægges til shorts')
 ok(abs(Fh['fcum'][-1] - 0.001 * len(df['t'].values[::32])) < 1e-9, 'funding-historikken lægges ind i de rigtige lys')
+# 4) nye idéer: ingen snyd med fremtiden
+dfs = [lab.saet_funding(lab.syntetisk(m, n=60000), None) for m in lab.MOENTER[:7]]
+FSa = [lab.forbered(d) for d in dfs]
+FSb = [lab.forbered(d.iloc[:40000].copy()) for d in dfs]
+pm = dict(L=14, K=7, k=2, kort=1)
+gr = int(dfs[0]['t'].iloc[40000 - 700])
+a = [x for x in lab.koer_alle(FSa, 4, pm) if x[0] < gr]
+b = [x for x in lab.koer_alle(FSb, 4, pm) if x[0] < gr]
+ok(len(a) > 0 and [(t, round(v, 10)) for t, v in a] == [(t, round(v, 10)) for t, v in b], f'momentum: samme handler når fremtiden fjernes ({len(a)} positioner)')
+pf = dict(thr=0.00005, A=3, H=7, stopATR=2.0)
+Fa, Fb_ = FSa[0], FSb[0]
+i1, u1, p1, _ = lab.simuler(Fa, 5, pf); i2, u2, p2, _ = lab.simuler(Fb_, 5, pf)
+a = [(x, y, round(z, 10)) for x, y, z in zip(i1, u1, p1) if y < 40000 - 700]
+b = [(x, y, round(z, 10)) for x, y, z in zip(i2, u2, p2) if y < 40000 - 700]
+ok(len(a) > 0 and a == b, f'funding-short: samme handler når fremtiden fjernes ({len(a)} handler)')
+ok(p1.min() > -0.02, f'funding-short: største tab pr. handel {p1.min():+.4f} (ca. −1 % risiko)')

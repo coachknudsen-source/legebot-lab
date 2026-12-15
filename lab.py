@@ -66,9 +66,24 @@ SETUPS = {
             ide='Køb, når dagens lukkekurs bryder over de seneste N dages top, og short, når den bryder under bunden. Hold så længe trenden varer.',
             hvorfor='Kryptomarkeder har lange trends, fordi nyheder og flow spreder sig langsomt. Få, store gevinster betaler for mange små tab, og de få handler holder gebyrerne nede.',
             betaler='Dem, der sælger for tidligt i en optrend eller køber for tidligt i en nedtrend, og dem der handler mod trenden.'),
+    # Nye idéer (december 2026). Testes med de samme 4 tests, men legebotten kan endnu ikke handle dem:
+    # de skrives i strategier.json under 'nye_ideer', ikke under 'regimer'. Består en, bygges den ind i botten.
+    4: dict(navn='Ugentlig momentum (stærkeste mod svageste)', regime='momentum', kode='momentum_uge', bottype='momentum_uge',
+            ide='Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.',
+            hvorfor='Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger.',
+            betaler='Dem, der køber de svage mønter "fordi de er billige", og dem der sælger vinderne for tidligt.'),
+    5: dict(navn='Funding-short (short når lange betaler dyrt)', regime='funding', kode='funding_short', bottype='funding_short',
+            ide='Når funding har været ekstremt høj i et par dage, shortes mønten. Shorten modtager funding, mens den holdes.',
+            hvorfor='Ekstrem høj funding betyder, at for mange har købt med gearing. Den slags positioner bliver ofte tvunget ud, og imens betaler de lange shorterne.',
+            betaler='Gearede købere, der betaler funding og bliver tvunget ud, når kursen vender.'),
 }
 GITTER = dict(lb=[10, 20, 40], stopATR=[0.5, 1.0], tp1R=[1.5, 2.0, 2.5], volF=[1.2, 1.5], limitATR=[0.0, 0.25], btcF=[0, 1])
 GITTER_DAG = dict(N=[20, 55], M=[10, 20], stopATR=[2.0, 3.0], btcF=[0, 1])
+GITTER_MOM = dict(L=[14, 30, 60], K=[7, 14], k=[2, 3], kort=[0, 1])
+GITTER_FUND = dict(thr=[0.0003, 0.0006], A=[1, 3], H=[3, 7], stopATR=[2.0, 3.0])
+GITTERE = {0: GITTER, 1: GITTER, 2: GITTER, 3: GITTER_DAG, 4: GITTER_MOM, 5: GITTER_FUND}
+NYE = ('momentum', 'funding')   # regimer, som botten endnu ikke kan handle
+POS_MOM = 0.05                  # momentum: 5 % af formuen pr. position (højst 6 positioner = 30 %)
 DATAMAPPE = 'data'
 
 
@@ -529,12 +544,103 @@ def _simuler_dag(o, h, l, c, atrd, btc, fcum, N, M, stopATR, btcF, start, slut, 
     return ud_ind[:m], ud_ud[:m], ud_pnl[:m], ud_dir[:m]
 
 
+@njit(cache=True)
+def _simuler_funding(o, h, l, c, atrd, fcum, thr, A, H, stopATR, start, slut, gt, slip, risiko, makspos):
+    """Funding-short: gennemsnitlig funding pr. 8 timer de seneste A AFSLUTTEDE dage over thr → short på næste dags
+    åbning (markedsordre). Ud efter H dage på åbningen, eller når stoppet (stopATR × ATR) rammes."""
+    n = len(c)
+    ud_ind = np.empty(n, np.int64); ud_ud = np.empty(n, np.int64); ud_pnl = np.empty(n); ud_dir = np.empty(n, np.int8)
+    m = 0
+    i = max(start, A + 1, 21)
+    while i < min(slut, n - 1):
+        snit = (fcum[i] - fcum[i - A]) / (3.0 * A)     # 3 betalinger pr. døgn
+        a = atrd[i]
+        if not (snit > thr) or not (a > 0):
+            i += 1
+            continue
+        e = i + 1
+        fill = o[e] * (1 - slip)                      # short: sælger lidt under åbningen
+        stop = fill + stopATR * a
+        frac = risiko / ((stop - fill) / fill)
+        if frac > makspos: frac = makspos
+        pnl = -frac * gt
+        j = e; slutj = -1
+        while j < n:
+            if h[j] >= stop:
+                px = max(stop * (1 + slip), o[j])
+                pnl += frac * (-(px / fill - 1) - gt)
+                slutj = j; break
+            if j >= e + H - 1 and j + 1 < n:          # holdt H dage → ud på næste åbning
+                px = o[j + 1] * (1 + slip)
+                pnl += frac * (-(px / fill - 1) - gt)
+                slutj = j + 1; break
+            j += 1
+        fslut = slutj - 1 if slutj > j else slutj    # ud på en åbning: ingen funding den dag
+        if slutj < 0:
+            pnl += frac * (-(c[n - 1] / fill - 1) - gt)
+            slutj = n - 1; fslut = n - 1
+        pnl += frac * (fcum[fslut] - fcum[e - 1])     # shorten modtager funding ved positiv sats (aldrig mere end holdt)
+        ud_ind[m] = e; ud_ud[m] = slutj; ud_pnl[m] = pnl; ud_dir[m] = -1
+        m += 1
+        i = slutj + 1
+    return ud_ind[:m], ud_ud[:m], ud_pnl[:m], ud_dir[:m]
+
+
+def momentum_handler(FS, p, fra_t=None, til_t=None):
+    """Ugentlig momentum på tværs af mønterne. Signal på AFSLUTTEDE dagslys, indgang og udgang på åbningen
+    (markedsordrer). Returnerer [(udgangstid, pnl)] – én post pr. position."""
+    L, K, k, kort = int(p['L']), int(p['K']), int(p['k']), int(p['kort'])
+    dage = np.unique(np.concatenate([F['dag']['t'] for F in FS]))
+    nd, nm = len(dage), len(FS)
+    C = np.full((nd, nm), np.nan); O = np.full((nd, nm), np.nan); FC = np.full((nd, nm), np.nan)
+    for j, F in enumerate(FS):
+        D = F['dag']; ix = np.searchsorted(dage, D['t'])
+        C[ix, j] = D['c']; O[ix, j] = D['o']; FC[ix, j] = D['fcum']
+    FC = pd.DataFrame(FC).ffill().values
+    omk = 2 * (GEBYR_T + SLIP)
+    ud = []
+    d = L
+    while d + 1 + K < nd:
+        if (fra_t is not None and dage[d + 1] < fra_t) or (til_t is not None and dage[d + 1 + K] >= til_t):
+            d += 1
+            continue
+        afk = C[d] / C[d - L] - 1
+        gyldig = np.isfinite(afk) & np.isfinite(O[d + 1]) & np.isfinite(O[d + 1 + K]) & (O[d + 1] > 0)
+        if gyldig.sum() < 2 * k + 1:
+            d += 1
+            continue
+        idx = np.where(gyldig)[0]
+        orden = idx[np.argsort(afk[idx])]
+        valg = [(j, 1) for j in orden[-k:]] + ([(j, -1) for j in orden[:k]] if kort else [])
+        for j, r in valg:
+            pnl = POS_MOM * (r * (O[d + 1 + K, j] / O[d + 1, j] - 1) - omk)
+            df_ = FC[d + K, j] - FC[d, j]
+            if np.isfinite(df_):
+                pnl -= POS_MOM * r * df_
+            ud.append((int(dage[d + 1 + K]), float(pnl)))
+        d += K
+    return ud
+
+
 G = globals()
 
 
 def simuler(F, setup, p, start=0, slut=None):
     """start/slut er indeks i 15-minutters lysene. Returnerer indeks i 15-minutters lysene (dagstrend omregnes)."""
     slut = len(F['c']) if slut is None else slut
+    if setup == 5:
+        D = F['dag']
+        if len(D['c']) < 30:
+            z = np.zeros(0, np.int64); return z, z, np.zeros(0), np.zeros(0, np.int8)
+        t0 = F['t'][start] if start < len(F['t']) else F['t'][-1] + 900
+        t1 = F['t'][slut - 1] + 900 if slut > 0 else 0
+        ds = int(np.searchsorted(D['slut'], t0 + 1, side='left'))
+        de = int(np.searchsorted(D['slut'], t1, side='right'))
+        ind, ud, pnl, d = _simuler_funding(D['o'], D['h'], D['l'], D['c'], D['atr'], D['fcum'], float(p['thr']), int(p['A']), int(p['H']),
+                                           float(p['stopATR']), ds, de, G['GEBYR_T'], G['SLIP'], RISIKO, MAKS_POS)
+        til15 = np.clip(np.searchsorted(F['t'], D['slut'][ud] - 900, side='left'), 0, len(F['t']) - 1)
+        fra15 = np.clip(np.searchsorted(F['t'], D['t'][ind], side='left'), 0, len(F['t']) - 1)
+        return fra15, til15, pnl, d
     if setup == 3:
         D = F['dag']
         if len(D['c']) < 30:
@@ -643,12 +749,14 @@ def permuter(df, rng, fra=0, til=None):
 # ----------------------------------------------------------------------------- tests
 def varianter(setup=0):
     import itertools
-    g = GITTER_DAG if setup == 3 else GITTER
+    g = GITTERE[setup]
     for v in itertools.product(*g.values()):
         yield dict(zip(g.keys(), v))
 
 
 def koer_alle(FS, setup, p, fra_t=None, til_t=None):
+    if setup == 4:
+        return momentum_handler(FS, p, fra_t, til_t)
     hs = []
     for F in FS:
         a = 0 if fra_t is None else int(np.searchsorted(F['t'], fra_t))
@@ -667,13 +775,13 @@ def optimer(FS, setup, fra_t=None, til_t=None, VAR=None):
     return res
 
 
-def naboer(p, alle):
+def naboer(p, alle, setup):
     """Varianter, der kun afviger ét trin på én indstilling – holder strategien på tværs af indstillinger?"""
     ud = []
     for q in alle:
         diff = [k for k in p if q[k] != p[k]]
         if len(diff) == 1:
-            k = diff[0]; g = (GITTER_DAG if 'N' in p else GITTER)[k]
+            k = diff[0]; g = GITTERE[setup][k]
             if abs(g.index(q[k]) - g.index(p[k])) == 1:
                 ud.append(q)
     return ud
@@ -694,7 +802,9 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
     VARS = {s_: list(varianter(s_)) for s_ in SETUPS}
     if hurtig:
         h_ = [dict(lb=20, stopATR=0.5, tp1R=2.0, volF=1.5, limitATR=0.0, btcF=1), dict(lb=20, stopATR=0.5, tp1R=2.0, volF=1.2, limitATR=0.0, btcF=0), dict(lb=10, stopATR=0.5, tp1R=2.0, volF=1.5, limitATR=0.25, btcF=1)]
-        VARS = {0: h_, 1: h_, 2: h_, 3: [dict(N=20, M=10, stopATR=2.0, btcF=1), dict(N=55, M=20, stopATR=3.0, btcF=0)]}
+        VARS = {0: h_, 1: h_, 2: h_, 3: [dict(N=20, M=10, stopATR=2.0, btcF=1), dict(N=55, M=20, stopATR=3.0, btcF=0)],
+                4: [dict(L=14, K=7, k=2, kort=1), dict(L=30, K=7, k=2, kort=0)],
+                5: [dict(thr=0.00005, A=1, H=3, stopATR=2.0), dict(thr=0.00005, A=3, H=7, stopATR=3.0)]}
     rng = np.random.default_rng(42)
     aar, kvartal = 365 * 86400, 91 * 86400
     folder, t = [], t_start + aar
@@ -707,7 +817,7 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
     info = {}
     for setup, S in SETUPS.items():
         VAR = VARS[setup]
-        reg_kode = {'bull': 1, 'bear': 2, 'flat': 0, 'trend': None}[S['regime']]
+        reg_kode = {'bull': 1, 'bear': 2, 'flat': 0}.get(S['regime'])
         log(f"\n=== {S['navn']} ({len(VAR)} varianter) ===")
         is_res = optimer(FS, setup, None, is_slut, VAR)
         bh_is = koebt_og_holdt(FS, reg_kode, None, is_slut)
@@ -715,6 +825,14 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
         for score, p, nt in is_res[:3]:
             g1 = nt['netto'] > 0 and nt['pf'] >= 1.2 and nt['antal'] >= 30 and slaar_bh(nt, bh_is)
             kandidater.append(dict(p=p, is_nt=nt, g1=g1, perm=[]))
+        # vinderen vælges på det SENESTE træningsvindue. De 3 bedste derfra kommer også med i permutationstesten,
+        # så de altid får en rigtig p-værdi (før stod der p=None, når de ikke var blandt de 3 bedste in-sample).
+        seneste = optimer(FS, setup, t_slut - aar, t_slut + 1, VAR)
+        for score, p, nt in seneste[:3]:
+            if not any(c['p'] == p for c in kandidater):
+                is_nt = noegletal(koer_alle(FS, setup, p, None, is_slut))
+                g1 = is_nt['netto'] > 0 and is_nt['pf'] >= 1.2 and is_nt['antal'] >= 30 and slaar_bh(is_nt, bh_is)
+                kandidater.append(dict(p=p, is_nt=is_nt, g1=g1, perm=[]))
         log(f"  in-sample bedst: {is_res[0][1]} netto {is_res[0][2]['netto']:+.3f} handler {is_res[0][2]['antal']}")
         valg, wf_handler = [], []
         for (a, b, c_) in folder:
@@ -725,7 +843,8 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
         bh_wf = koebt_og_holdt(FS, reg_kode, oos_start, None)
         g3 = wf_nt['netto'] > 0 and wf_nt['antal'] >= 20 and slaar_bh(wf_nt, bh_wf)
         log(f"  walk-forward: netto {wf_nt['netto']:+.3f} handler {wf_nt['antal']} · bestået={g3}")
-        info[setup] = dict(S=S, reg_kode=reg_kode, kandidater=kandidater, bh_is=bh_is, valg=valg, wf_nt=wf_nt, bh_wf=bh_wf, g3=g3, perm2=[], perm4=[])
+        info[setup] = dict(S=S, reg_kode=reg_kode, kandidater=kandidater, bh_is=bh_is, valg=valg, wf_nt=wf_nt, bh_wf=bh_wf, g3=g3, perm2=[], perm4=[],
+                           seneste=seneste)
 
     # ---- GATE 2 + 4: hvert blandet forløb genbruges til alle tre setups (sparer tid)
     n2 = 8 if hurtig else (perms_grundig if grundig else perms)
@@ -763,11 +882,11 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
         p_wf = (sum(1 for x in I['perm4'] if x >= aegte4) + 1) / (len(I['perm4']) + 1)
         g3, g4 = I['g3'], p_wf < 0.05
         # vinderen: indstillinger fra det SENESTE træningsvindue (aldrig valgt på testdata)
-        seneste = optimer(FS, setup, t_slut - aar, t_slut + 1, VAR)
+        seneste = I['seneste']
         kort = []
         for rang, (score, p, nt) in enumerate(seneste[:3]):
             c = next((x for x in I['kandidater'] if x['p'] == p), None)
-            nab = naboer(p, VAR)
+            nab = naboer(p, VAR, setup)
             nab_ok = [noegletal(koer_alle(FS, setup, q, None, is_slut))['netto'] > 0 for q in nab] if not hurtig else []
             robust = (sum(nab_ok) / len(nab_ok)) if nab_ok else None
             if c:
@@ -805,6 +924,16 @@ def laboratorium(DFS, grundig=False, perms=1000, perms_grundig=200, hurtig=False
 
 def regler_tekst(setup, p):
     st = 'Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position.'
+    if setup == 4:
+        return dict(indgang=f"Hver {p['K']}. dag: køb de {p['k']} mønter, der er steget mest de seneste {p['L']} dage" + (f", og short de {p['k']} svageste" if p['kort'] else '') + '. Markedsordre på næste dags åbning.',
+                    stop='Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.',
+                    exit=f"Efter {p['K']} dage på åbningen.",
+                    stoerrelse=f"Testet med {round(POS_MOM*100)} % af formuen pr. position.")
+    if setup == 5:
+        return dict(indgang=f"Gennemsnitlig funding over de seneste {p['A']} dage er over {p['thr']*100:.2f} % pr. 8 timer: short på næste dags åbning (markedsordre).",
+                    stop=f"{p['stopATR']} × ATR(20 dage) over indgangen.",
+                    exit=f"Efter {p['H']} dage på åbningen, eller når stoppet rammes. Shorten modtager funding imens.",
+                    stoerrelse=st)
     if setup == 3:
         return dict(indgang=f"Dagens lukkekurs bryder over de seneste {p['N']} dages top (køb) eller under bunden (short). Markedsordre næste dag.",
                     stop=f"{p['stopATR']} × ATR(20 dage) fra indgangen. Stoppet følger med trenden for hver dag, der lukker.",
@@ -842,10 +971,16 @@ def rapport(res, moenter, kilde):
          f"Permutationstest: {'grundig (søndag)' if res['grundig'] else 'nat'} · kørselstid {res['tid_sek']} sek.", '',
          'Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel, efter WEEX-gebyrer (maker 0,02 %, taker 0,08 %), prisforskel og funding. '
          'Købt og holdt er lige vægtet og kun i de perioder, hvor markedet var i regimet.', '']
-    for reg in ['bull', 'flat', 'bear', 'trend']:
+    for reg in ['bull', 'flat', 'bear', 'trend', 'momentum', 'funding']:
         kort = res['regimer'].get(reg, [])
-        L.append(f"## Regime: {dict(bull='bullish', flat='flat', bear='bearish', trend='alle (dagstrend)')[reg]}")
-        if not kort or not kort[0]['bestaaet']:
+        if not kort:
+            continue
+        L.append(f"## Regime: {dict(bull='bullish', flat='flat', bear='bearish', trend='alle (dagstrend)', momentum='NY IDÉ: ugentlig momentum', funding='NY IDÉ: funding-short')[reg]}")
+        if reg in NYE:
+            L.append('*Ny idé under afprøvning. Legebotten handler den ikke endnu – består den alle 4 tests, skal den bygges ind i botten først.*')
+            if not kort[0]['bestaaet']:
+                L.append('**Ingen variant bestod alle 4 tests.**')
+        elif not kort[0]['bestaaet']:
             L.append('**Ingen strategi bestod alle 4 tests. Profilen Forsigtig handler ikke her; Normal og Aggressiv handler kun med halv risiko.**')
         for k in kort:
             rolle = 'VINDER' if k['rang'] == 0 else f"Udfordrer {k['rang']}"
@@ -874,13 +1009,20 @@ def rapport(res, moenter, kilde):
 def botfil(res):
     """Den lille fil legebotten læser: vinderens indstillinger pr. regime (eller null = ingen bevist strategi). 'trend' = dagstrend."""
     ud = dict(genereret=res['genereret'], periode=res['periode'], regimer={})
+    ud['nye_ideer'] = {}
     for reg, kort in res['regimer'].items():
+        if reg in NYE:   # botten kan endnu ikke handle dem – holdes uden for 'regimer'
+            ud['nye_ideer'][reg] = [dict(setup=k['setup'], bestaaet=k['bestaaet'], karakter=k['karakter'], **k['indstillinger'],
+                                         wf_netto=k['walk_forward']['netto'], wf_handler=k['walk_forward']['handler'],
+                                         p=k['tests']['permutation_p'], p_wf=k['tests']['wf_permutation_p']) for k in kort]
+            continue
         v = kort[0] if kort and kort[0]['bestaaet'] else None
         ud['regimer'][reg] = None if not v else dict(setup=v['setup'], bottype=v['bottype'], karakter=v['karakter'], **v['indstillinger'],
                                                      wf_netto=v['walk_forward']['netto'], wf_handler=v['walk_forward']['handler'],
                                                      p=v['tests']['permutation_p'], p_wf=v['tests']['wf_permutation_p'])
         ud['regimer'][reg + '_udfordrere'] = [dict(setup=k['setup'], bestaaet=k['bestaaet'], karakter=k['karakter'], **k['indstillinger']) for k in kort[1:3]]
-    ud['alle_kort'] = res['regimer']
+    ud['alle_kort'] = {r: k for r, k in res['regimer'].items() if r not in NYE}
+    ud['alle_kort_nye'] = {r: k for r, k in res['regimer'].items() if r in NYE}
     return ud
 
 
