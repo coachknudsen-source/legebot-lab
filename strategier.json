@@ -1,9 +1,9 @@
 {
- "genereret": "2026-12-25T11:26Z",
+ "genereret": "2026-12-26T10:39Z",
  "periode": {
   "fra": "2022-12-01",
-  "til": "2026-12-24",
-  "in_sample_til": "2025-12-18"
+  "til": "2026-12-25",
+  "in_sample_til": "2025-12-19"
  },
  "regimer": {
   "bull": null,
@@ -109,40 +109,40 @@
     "setup": "momentum_uge",
     "bestaaet": false,
     "karakter": 1,
+    "L": 60,
+    "K": 14,
+    "k": 2,
+    "kort": 1,
+    "wf_netto": -0.15942480081146,
+    "wf_handler": 328,
+    "p": 0.19880119880119881,
+    "p_wf": 0.7092907092907093
+   },
+   {
+    "setup": "momentum_uge",
+    "bestaaet": false,
+    "karakter": 1,
+    "L": 14,
+    "K": 7,
+    "k": 2,
+    "kort": 0,
+    "wf_netto": -0.15942480081146,
+    "wf_handler": 328,
+    "p": 0.08591408591408592,
+    "p_wf": 0.7092907092907093
+   },
+   {
+    "setup": "momentum_uge",
+    "bestaaet": false,
+    "karakter": 1,
     "L": 14,
     "K": 7,
     "k": 2,
     "kort": 1,
-    "wf_netto": -0.1603394093768507,
-    "wf_handler": 324,
-    "p": 0.011988011988011988,
-    "p_wf": 0.7022977022977023
-   },
-   {
-    "setup": "momentum_uge",
-    "bestaaet": false,
-    "karakter": 1,
-    "L": 30,
-    "K": 7,
-    "k": 2,
-    "kort": 1,
-    "wf_netto": -0.1603394093768507,
-    "wf_handler": 324,
-    "p": 0.1068931068931069,
-    "p_wf": 0.7022977022977023
-   },
-   {
-    "setup": "momentum_uge",
-    "bestaaet": false,
-    "karakter": 1,
-    "L": 30,
-    "K": 7,
-    "k": 3,
-    "kort": 1,
-    "wf_netto": -0.1603394093768507,
-    "wf_handler": 324,
-    "p": 0.3156843156843157,
-    "p_wf": 0.7022977022977023
+    "wf_netto": -0.15942480081146,
+    "wf_handler": 328,
+    "p": 0.012987012987012988,
+    "p_wf": 0.7092907092907093
    }
   ],
   "funding": [
@@ -156,8 +156,8 @@
     "stopATR": 2.0,
     "wf_netto": -0.3519042651988142,
     "wf_handler": 73,
-    "p": 0.4975024975024975,
-    "p_wf": 0.7192807192807192
+    "p": 0.4965034965034965,
+    "p_wf": 0.7362637362637363
    },
    {
     "setup": "funding_short",
@@ -169,8 +169,8 @@
     "stopATR": 3.0,
     "wf_netto": -0.3519042651988142,
     "wf_handler": 73,
-    "p": 0.8071928071928072,
-    "p_wf": 0.7192807192807192
+    "p": 0.7982017982017982,
+    "p_wf": 0.7362637362637363
    },
    {
     "setup": "funding_short",
@@ -182,8 +182,8 @@
     "stopATR": 2.0,
     "wf_netto": -0.3519042651988142,
     "wf_handler": 73,
-    "p": 0.6583416583416584,
-    "p_wf": 0.7192807192807192
+    "p": 0.6543456543456544,
+    "p_wf": 0.7362637362637363
    }
   ],
   "traengsel": [
@@ -195,10 +195,10 @@
     "A": 7,
     "H": 7,
     "stopATR": 2.0,
-    "wf_netto": 0.17856134411460017,
+    "wf_netto": 0.18084702604711367,
     "wf_handler": 303,
-    "p": 0.04595404595404595,
-    "p_wf": 0.024975024975024976
+    "p": 0.03996003996003996,
+    "p_wf": 0.03496503496503497
    },
    {
     "setup": "traengsel",
@@ -208,10 +208,10 @@
     "A": 7,
     "H": 7,
     "stopATR": 3.0,
-    "wf_netto": 0.17856134411460017,
+    "wf_netto": 0.18084702604711367,
     "wf_handler": 303,
-    "p": 0.16783216783216784,
-    "p_wf": 0.024975024975024976
+    "p": 0.15784215784215785,
+    "p_wf": 0.03496503496503497
    },
    {
     "setup": "traengsel",
@@ -221,10 +221,10 @@
     "A": 3,
     "H": 7,
     "stopATR": 2.0,
-    "wf_netto": 0.17856134411460017,
+    "wf_netto": 0.18084702604711367,
     "wf_handler": 303,
-    "p": 0.09490509490509491,
-    "p_wf": 0.024975024975024976
+    "p": 0.0979020979020979,
+    "p_wf": 0.03496503496503497
    }
   ]
  },
@@ -258,7 +258,7 @@
     "in_sample": {
      "netto": -0.06372796213587262,
      "handler": 93,
-     "koebt_og_holdt": 0.9300599796640905
+     "koebt_og_holdt": 0.9323951813253541
     },
     "walk_forward": {
      "netto": -0.33829111539806056,
@@ -268,15 +268,15 @@
      "stoerste_fald": 0.4684138448645062,
      "laengste_tabsraekke": 16,
      "vaerste_maaned": -0.08937683095417022,
-     "koebt_og_holdt": 0.2949060205961737,
-     "koebt_og_holdt_fald": 0.6187794953618245
+     "koebt_og_holdt": 0.2895898153909904,
+     "koebt_og_holdt_fald": 0.6187794953618235
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.8851148851148851,
+     "permutation_p": 0.9040959040959041,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.5264735264735265,
+     "wf_permutation_p": 0.4915084915084915,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -284,8 +284,8 @@
     "robusthed": 0.0,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 18.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 89 % af forsøgene (p=0.885) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 53 % af forsøgene (p=0.526)",
+     "et blandet marked klarede sig lige så godt i 90 % af forsøgene (p=0.904) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 49 % af forsøgene (p=0.492)",
      "kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (16) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -320,7 +320,7 @@
     "in_sample": {
      "netto": -0.01656949172539579,
      "handler": 92,
-     "koebt_og_holdt": 0.9300599796640905
+     "koebt_og_holdt": 0.9323951813253541
     },
     "walk_forward": {
      "netto": -0.33829111539806056,
@@ -330,15 +330,15 @@
      "stoerste_fald": 0.4684138448645062,
      "laengste_tabsraekke": 16,
      "vaerste_maaned": -0.08937683095417022,
-     "koebt_og_holdt": 0.2949060205961737,
-     "koebt_og_holdt_fald": 0.6187794953618245
+     "koebt_og_holdt": 0.2895898153909904,
+     "koebt_og_holdt_fald": 0.6187794953618235
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.44755244755244755,
+     "permutation_p": 0.4885114885114885,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.5264735264735265,
+     "wf_permutation_p": 0.4915084915084915,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -346,8 +346,8 @@
     "robusthed": 0.3333333333333333,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 18.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 45 % af forsøgene (p=0.448) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 53 % af forsøgene (p=0.526)",
+     "et blandet marked klarede sig lige så godt i 49 % af forsøgene (p=0.489) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 49 % af forsøgene (p=0.492)",
      "kun 33 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (16) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -382,7 +382,7 @@
     "in_sample": {
      "netto": -0.18996521911810837,
      "handler": 292,
-     "koebt_og_holdt": 0.9300599796640905
+     "koebt_og_holdt": 0.9323951813253541
     },
     "walk_forward": {
      "netto": -0.33829111539806056,
@@ -392,15 +392,15 @@
      "stoerste_fald": 0.4684138448645062,
      "laengste_tabsraekke": 16,
      "vaerste_maaned": -0.08937683095417022,
-     "koebt_og_holdt": 0.2949060205961737,
-     "koebt_og_holdt_fald": 0.6187794953618245
+     "koebt_og_holdt": 0.2895898153909904,
+     "koebt_og_holdt_fald": 0.6187794953618235
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.8181818181818182,
+     "permutation_p": 0.8391608391608392,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.5264735264735265,
+     "wf_permutation_p": 0.4915084915084915,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -408,8 +408,8 @@
     "robusthed": 0.0,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 18.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 82 % af forsøgene (p=0.818) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 53 % af forsøgene (p=0.526)",
+     "et blandet marked klarede sig lige så godt i 84 % af forsøgene (p=0.839) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 49 % af forsøgene (p=0.492)",
      "kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (16) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -446,25 +446,25 @@
     "in_sample": {
      "netto": 0.00418445611380934,
      "handler": 641,
-     "koebt_og_holdt": -0.3916617313069136
+     "koebt_og_holdt": -0.38106316278036195
     },
     "walk_forward": {
-     "netto": -0.06539841654124473,
-     "handler": 234,
-     "vinderrate": 0.34615384615384615,
-     "profitfaktor": 0.9145609719884491,
+     "netto": -0.06113931884009531,
+     "handler": 235,
+     "vinderrate": 0.34893617021276596,
+     "profitfaktor": 0.920125222425047,
      "stoerste_fald": 0.21677295030767174,
      "laengste_tabsraekke": 14,
      "vaerste_maaned": -0.038533307319924895,
-     "koebt_og_holdt": -0.45793323681479337,
-     "koebt_og_holdt_fald": 1.094663187880222
+     "koebt_og_holdt": -0.45810599695725346,
+     "koebt_og_holdt_fald": 1.0946631878802215
     },
     "tests": {
      "in_sample": false,
      "permutation_p": 0.07492507492507493,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.46653346653346656,
+     "wf_permutation_p": 0.46153846153846156,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -473,7 +473,7 @@
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 16.",
     "kan_fejle": [
      "et blandet marked klarede sig lige så godt i 7 % af forsøgene (p=0.075) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 47 % af forsøgene (p=0.467)",
+     "på usete data klarede blandede markeder sig lige så godt i 46 % af forsøgene (p=0.462)",
      "kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (14) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -508,25 +508,25 @@
     "in_sample": {
      "netto": 0.02407593347398198,
      "handler": 158,
-     "koebt_og_holdt": -0.3916617313069136
+     "koebt_og_holdt": -0.38106316278036195
     },
     "walk_forward": {
-     "netto": -0.06539841654124473,
-     "handler": 234,
-     "vinderrate": 0.34615384615384615,
-     "profitfaktor": 0.9145609719884491,
+     "netto": -0.06113931884009531,
+     "handler": 235,
+     "vinderrate": 0.34893617021276596,
+     "profitfaktor": 0.920125222425047,
      "stoerste_fald": 0.21677295030767174,
      "laengste_tabsraekke": 14,
      "vaerste_maaned": -0.038533307319924895,
-     "koebt_og_holdt": -0.45793323681479337,
-     "koebt_og_holdt_fald": 1.094663187880222
+     "koebt_og_holdt": -0.45810599695725346,
+     "koebt_og_holdt_fald": 1.0946631878802215
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.17482517482517482,
+     "permutation_p": 0.18981018981018982,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.46653346653346656,
+     "wf_permutation_p": 0.46153846153846156,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -534,8 +534,8 @@
     "robusthed": 0.42857142857142855,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 16.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 17 % af forsøgene (p=0.175) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 47 % af forsøgene (p=0.467)",
+     "et blandet marked klarede sig lige så godt i 19 % af forsøgene (p=0.190) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 46 % af forsøgene (p=0.462)",
      "kun 43 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (14) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -570,25 +570,25 @@
     "in_sample": {
      "netto": -0.2730514606073176,
      "handler": 661,
-     "koebt_og_holdt": -0.3916617313069136
+     "koebt_og_holdt": -0.38106316278036195
     },
     "walk_forward": {
-     "netto": -0.06539841654124473,
-     "handler": 234,
-     "vinderrate": 0.34615384615384615,
-     "profitfaktor": 0.9145609719884491,
+     "netto": -0.06113931884009531,
+     "handler": 235,
+     "vinderrate": 0.34893617021276596,
+     "profitfaktor": 0.920125222425047,
      "stoerste_fald": 0.21677295030767174,
      "laengste_tabsraekke": 14,
      "vaerste_maaned": -0.038533307319924895,
-     "koebt_og_holdt": -0.45793323681479337,
-     "koebt_og_holdt_fald": 1.094663187880222
+     "koebt_og_holdt": -0.45810599695725346,
+     "koebt_og_holdt_fald": 1.0946631878802215
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.46053946053946054,
+     "permutation_p": 0.4915084915084915,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.46653346653346656,
+     "wf_permutation_p": 0.46153846153846156,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -596,8 +596,8 @@
     "robusthed": 0.14285714285714285,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 16.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 46 % af forsøgene (p=0.461) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 47 % af forsøgene (p=0.467)",
+     "et blandet marked klarede sig lige så godt i 49 % af forsøgene (p=0.492) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 46 % af forsøgene (p=0.462)",
      "kun 14 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (14) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -634,7 +634,7 @@
     "in_sample": {
      "netto": -0.03826434306713143,
      "handler": 313,
-     "koebt_og_holdt": -0.32921150162831386
+     "koebt_og_holdt": -0.33021077698392487
     },
     "walk_forward": {
      "netto": -0.14581488562384795,
@@ -644,15 +644,15 @@
      "stoerste_fald": 0.18608351064395917,
      "laengste_tabsraekke": 13,
      "vaerste_maaned": -0.04819092763848856,
-     "koebt_og_holdt": -0.5971406916335253,
-     "koebt_og_holdt_fald": 1.1893881737929244
+     "koebt_og_holdt": -0.5948516100235249,
+     "koebt_og_holdt_fald": 1.1893881737929235
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.3546453546453546,
+     "permutation_p": 0.3706293706293706,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.7992007992007992,
+     "wf_permutation_p": 0.7952047952047953,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -660,8 +660,8 @@
     "robusthed": 0.16666666666666666,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 15.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 35 % af forsøgene (p=0.355) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 80 % af forsøgene (p=0.799)",
+     "et blandet marked klarede sig lige så godt i 37 % af forsøgene (p=0.371) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 80 % af forsøgene (p=0.795)",
      "kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (13) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -696,7 +696,7 @@
     "in_sample": {
      "netto": -0.026880039151492556,
      "handler": 248,
-     "koebt_og_holdt": -0.32921150162831386
+     "koebt_og_holdt": -0.33021077698392487
     },
     "walk_forward": {
      "netto": -0.14581488562384795,
@@ -706,15 +706,15 @@
      "stoerste_fald": 0.18608351064395917,
      "laengste_tabsraekke": 13,
      "vaerste_maaned": -0.04819092763848856,
-     "koebt_og_holdt": -0.5971406916335253,
-     "koebt_og_holdt_fald": 1.1893881737929244
+     "koebt_og_holdt": -0.5948516100235249,
+     "koebt_og_holdt_fald": 1.1893881737929235
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.3646353646353646,
+     "permutation_p": 0.3776223776223776,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.7992007992007992,
+     "wf_permutation_p": 0.7952047952047953,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -722,8 +722,8 @@
     "robusthed": 0.2857142857142857,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 15.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 36 % af forsøgene (p=0.365) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 80 % af forsøgene (p=0.799)",
+     "et blandet marked klarede sig lige så godt i 38 % af forsøgene (p=0.378) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 80 % af forsøgene (p=0.795)",
      "kun 29 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (13) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -758,7 +758,7 @@
     "in_sample": {
      "netto": -0.295676474970502,
      "handler": 544,
-     "koebt_og_holdt": -0.32921150162831386
+     "koebt_og_holdt": -0.33021077698392487
     },
     "walk_forward": {
      "netto": -0.14581488562384795,
@@ -768,15 +768,15 @@
      "stoerste_fald": 0.18608351064395917,
      "laengste_tabsraekke": 13,
      "vaerste_maaned": -0.04819092763848856,
-     "koebt_og_holdt": -0.5971406916335253,
-     "koebt_og_holdt_fald": 1.1893881737929244
+     "koebt_og_holdt": -0.5948516100235249,
+     "koebt_og_holdt_fald": 1.1893881737929235
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.7272727272727273,
+     "permutation_p": 0.7192807192807192,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.7992007992007992,
+     "wf_permutation_p": 0.7952047952047953,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -784,8 +784,8 @@
     "robusthed": 0.0,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 15.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 73 % af forsøgene (p=0.727) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 80 % af forsøgene (p=0.799)",
+     "et blandet marked klarede sig lige så godt i 72 % af forsøgene (p=0.719) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 80 % af forsøgene (p=0.795)",
      "kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (13) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -820,25 +820,25 @@
     "in_sample": {
      "netto": 0.07709385831107783,
      "handler": 194,
-     "koebt_og_holdt": -0.21326845329798505
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
-     "netto": 0.121707813725565,
+     "netto": 0.12156987868130242,
      "handler": 210,
      "vinderrate": 0.38571428571428573,
-     "profitfaktor": 1.1324273485489034,
+     "profitfaktor": 1.1322772647406045,
      "stoerste_fald": 0.2162860297522957,
      "laengste_tabsraekke": 10,
      "vaerste_maaned": -0.059899921449621425,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.022977022977022976,
+     "permutation_p": 0.029970029970029972,
      "permutation": false,
      "walk_forward": true,
-     "wf_permutation_p": 0.003996003996003996,
+     "wf_permutation_p": 0.007992007992007992,
      "wf_permutation": true,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -846,7 +846,7 @@
     "robusthed": 0.75,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 2 % af forsøgene (p=0.023) – kan være held",
+     "et blandet marked klarede sig lige så godt i 3 % af forsøgene (p=0.030) – kan være held",
      "lange tabsrækker (10) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
      "markedet kan skifte karakter, så fortidens edge forsvinder"
@@ -878,25 +878,25 @@
     "in_sample": {
      "netto": 0.06830375157452044,
      "handler": 197,
-     "koebt_og_holdt": -0.21326845329798505
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
-     "netto": 0.121707813725565,
+     "netto": 0.12156987868130242,
      "handler": 210,
      "vinderrate": 0.38571428571428573,
-     "profitfaktor": 1.1324273485489034,
+     "profitfaktor": 1.1322772647406045,
      "stoerste_fald": 0.2162860297522957,
      "laengste_tabsraekke": 10,
      "vaerste_maaned": -0.059899921449621425,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.023976023976023976,
+     "permutation_p": 0.03496503496503497,
      "permutation": false,
      "walk_forward": true,
-     "wf_permutation_p": 0.003996003996003996,
+     "wf_permutation_p": 0.007992007992007992,
      "wf_permutation": true,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -904,7 +904,7 @@
     "robusthed": 0.75,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 2 % af forsøgene (p=0.024) – kan være held",
+     "et blandet marked klarede sig lige så godt i 3 % af forsøgene (p=0.035) – kan være held",
      "lange tabsrækker (10) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
      "markedet kan skifte karakter, så fortidens edge forsvinder"
@@ -936,25 +936,25 @@
     "in_sample": {
      "netto": 0.12706472746855055,
      "handler": 177,
-     "koebt_og_holdt": -0.21326845329798505
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
-     "netto": 0.121707813725565,
+     "netto": 0.12156987868130242,
      "handler": 210,
      "vinderrate": 0.38571428571428573,
-     "profitfaktor": 1.1324273485489034,
+     "profitfaktor": 1.1322772647406045,
      "stoerste_fald": 0.2162860297522957,
      "laengste_tabsraekke": 10,
      "vaerste_maaned": -0.059899921449621425,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.004995004995004995,
-     "permutation": true,
+     "permutation_p": 0.01098901098901099,
+     "permutation": false,
      "walk_forward": true,
-     "wf_permutation_p": 0.003996003996003996,
+     "wf_permutation_p": 0.007992007992007992,
      "wf_permutation": true,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -962,6 +962,7 @@
     "robusthed": 0.75,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.",
     "kan_fejle": [
+     "et blandet marked klarede sig lige så godt i 1 % af forsøgene (p=0.011) – kan være held",
      "lange tabsrækker (10) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
      "markedet kan skifte karakter, så fortidens edge forsvinder"
@@ -973,6 +974,125 @@
   "momentum": [
    {
     "rang": 0,
+    "bestaaet": false,
+    "setup": "momentum_uge",
+    "bottype": "momentum_uge",
+    "regime": "momentum",
+    "navn": "Ugentlig momentum (stærkeste mod svageste)",
+    "indstillinger": {
+     "L": 60,
+     "K": 14,
+     "k": 2,
+     "kort": 1
+    },
+    "karakter": 1,
+    "ide": "Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.",
+    "hvorfor": "Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger.",
+    "betaler": "Dem, der køber de svage mønter \"fordi de er billige\", og dem der sælger vinderne for tidligt.",
+    "regler": {
+     "indgang": "Hver 14. dag: køb de 2 mønter, der er steget mest de seneste 60 dage, og short de 2 svageste. Markedsordre på næste dags åbning.",
+     "stop": "Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.",
+     "exit": "Efter 14 dage på åbningen.",
+     "stoerrelse": "Testet med 5 % af formuen pr. position."
+    },
+    "in_sample": {
+     "netto": 0.029898196498978888,
+     "handler": 300,
+     "koebt_og_holdt": -0.1997872861909816
+    },
+    "walk_forward": {
+     "netto": -0.15942480081146,
+     "handler": 328,
+     "vinderrate": 0.4634146341463415,
+     "profitfaktor": 0.8466296999255731,
+     "stoerste_fald": 0.23350456703394082,
+     "laengste_tabsraekke": 8,
+     "vaerste_maaned": -0.03922226464332694,
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
+    },
+    "tests": {
+     "in_sample": false,
+     "permutation_p": 0.19880119880119881,
+     "permutation": false,
+     "walk_forward": false,
+     "wf_permutation_p": 0.7092907092907093,
+     "wf_permutation": false,
+     "permutationer": 1000,
+     "metode": "faste indstillinger"
+    },
+    "robusthed": 0.5,
+    "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.",
+    "kan_fejle": [
+     "et blandet marked klarede sig lige så godt i 20 % af forsøgene (p=0.199) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 71 % af forsøgene (p=0.709)",
+     "kun 50 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
+     "lange tabsrækker (8) – Sentinel kan stoppe botten",
+     "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
+     "markedet kan skifte karakter, så fortidens edge forsvinder"
+    ]
+   },
+   {
+    "rang": 1,
+    "bestaaet": false,
+    "setup": "momentum_uge",
+    "bottype": "momentum_uge",
+    "regime": "momentum",
+    "navn": "Ugentlig momentum (stærkeste mod svageste)",
+    "indstillinger": {
+     "L": 14,
+     "K": 7,
+     "k": 2,
+     "kort": 0
+    },
+    "karakter": 1,
+    "ide": "Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.",
+    "hvorfor": "Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger.",
+    "betaler": "Dem, der køber de svage mønter \"fordi de er billige\", og dem der sælger vinderne for tidligt.",
+    "regler": {
+     "indgang": "Hver 7. dag: køb de 2 mønter, der er steget mest de seneste 14 dage. Markedsordre på næste dags åbning.",
+     "stop": "Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.",
+     "exit": "Efter 7 dage på åbningen.",
+     "stoerrelse": "Testet med 5 % af formuen pr. position."
+    },
+    "in_sample": {
+     "netto": 0.3630121963391623,
+     "handler": 314,
+     "koebt_og_holdt": -0.1997872861909816
+    },
+    "walk_forward": {
+     "netto": -0.15942480081146,
+     "handler": 328,
+     "vinderrate": 0.4634146341463415,
+     "profitfaktor": 0.8466296999255731,
+     "stoerste_fald": 0.23350456703394082,
+     "laengste_tabsraekke": 8,
+     "vaerste_maaned": -0.03922226464332694,
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
+    },
+    "tests": {
+     "in_sample": true,
+     "permutation_p": 0.08591408591408592,
+     "permutation": false,
+     "walk_forward": false,
+     "wf_permutation_p": 0.7092907092907093,
+     "wf_permutation": false,
+     "permutationer": 1000,
+     "metode": "faste indstillinger"
+    },
+    "robusthed": 1.0,
+    "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.",
+    "kan_fejle": [
+     "et blandet marked klarede sig lige så godt i 9 % af forsøgene (p=0.086) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 71 % af forsøgene (p=0.709)",
+     "lange tabsrækker (8) – Sentinel kan stoppe botten",
+     "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
+     "markedet kan skifte karakter, så fortidens edge forsvinder"
+    ]
+   },
+   {
+    "rang": 2,
     "bestaaet": false,
     "setup": "momentum_uge",
     "bottype": "momentum_uge",
@@ -995,27 +1115,27 @@
      "stoerrelse": "Testet med 5 % af formuen pr. position."
     },
     "in_sample": {
-     "netto": 0.2794386852625149,
-     "handler": 624,
-     "koebt_og_holdt": -0.21326845329798505
+     "netto": 0.2879456159852416,
+     "handler": 628,
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
-     "netto": -0.1603394093768507,
-     "handler": 324,
-     "vinderrate": 0.46296296296296297,
-     "profitfaktor": 0.8450005813373372,
+     "netto": -0.15942480081146,
+     "handler": 328,
+     "vinderrate": 0.4634146341463415,
+     "profitfaktor": 0.8466296999255731,
      "stoerste_fald": 0.23350456703394082,
      "laengste_tabsraekke": 8,
      "vaerste_maaned": -0.03922226464332694,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.011988011988011988,
+     "permutation_p": 0.012987012987012988,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.7022977022977023,
+     "wf_permutation_p": 0.7092907092907093,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -1023,126 +1143,8 @@
     "robusthed": 1.0,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 1 % af forsøgene (p=0.012) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 70 % af forsøgene (p=0.702)",
-     "lange tabsrækker (8) – Sentinel kan stoppe botten",
-     "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
-     "markedet kan skifte karakter, så fortidens edge forsvinder"
-    ]
-   },
-   {
-    "rang": 1,
-    "bestaaet": false,
-    "setup": "momentum_uge",
-    "bottype": "momentum_uge",
-    "regime": "momentum",
-    "navn": "Ugentlig momentum (stærkeste mod svageste)",
-    "indstillinger": {
-     "L": 30,
-     "K": 7,
-     "k": 2,
-     "kort": 1
-    },
-    "karakter": 1,
-    "ide": "Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.",
-    "hvorfor": "Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger.",
-    "betaler": "Dem, der køber de svage mønter \"fordi de er billige\", og dem der sælger vinderne for tidligt.",
-    "regler": {
-     "indgang": "Hver 7. dag: køb de 2 mønter, der er steget mest de seneste 30 dage, og short de 2 svageste. Markedsordre på næste dags åbning.",
-     "stop": "Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.",
-     "exit": "Efter 7 dage på åbningen.",
-     "stoerrelse": "Testet med 5 % af formuen pr. position."
-    },
-    "in_sample": {
-     "netto": 0.050126506624759475,
-     "handler": 616,
-     "koebt_og_holdt": -0.21326845329798505
-    },
-    "walk_forward": {
-     "netto": -0.1603394093768507,
-     "handler": 324,
-     "vinderrate": 0.46296296296296297,
-     "profitfaktor": 0.8450005813373372,
-     "stoerste_fald": 0.23350456703394082,
-     "laengste_tabsraekke": 8,
-     "vaerste_maaned": -0.03922226464332694,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
-    },
-    "tests": {
-     "in_sample": false,
-     "permutation_p": 0.1068931068931069,
-     "permutation": false,
-     "walk_forward": false,
-     "wf_permutation_p": 0.7022977022977023,
-     "wf_permutation": false,
-     "permutationer": 1000,
-     "metode": "faste indstillinger"
-    },
-    "robusthed": 0.6,
-    "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.",
-    "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 11 % af forsøgene (p=0.107) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 70 % af forsøgene (p=0.702)",
-     "lange tabsrækker (8) – Sentinel kan stoppe botten",
-     "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
-     "markedet kan skifte karakter, så fortidens edge forsvinder"
-    ]
-   },
-   {
-    "rang": 2,
-    "bestaaet": false,
-    "setup": "momentum_uge",
-    "bottype": "momentum_uge",
-    "regime": "momentum",
-    "navn": "Ugentlig momentum (stærkeste mod svageste)",
-    "indstillinger": {
-     "L": 30,
-     "K": 7,
-     "k": 3,
-     "kort": 1
-    },
-    "karakter": 1,
-    "ide": "Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.",
-    "hvorfor": "Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger.",
-    "betaler": "Dem, der køber de svage mønter \"fordi de er billige\", og dem der sælger vinderne for tidligt.",
-    "regler": {
-     "indgang": "Hver 7. dag: køb de 3 mønter, der er steget mest de seneste 30 dage, og short de 3 svageste. Markedsordre på næste dags åbning.",
-     "stop": "Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.",
-     "exit": "Efter 7 dage på åbningen.",
-     "stoerrelse": "Testet med 5 % af formuen pr. position."
-    },
-    "in_sample": {
-     "netto": -0.06813594832414509,
-     "handler": 924,
-     "koebt_og_holdt": -0.21326845329798505
-    },
-    "walk_forward": {
-     "netto": -0.1603394093768507,
-     "handler": 324,
-     "vinderrate": 0.46296296296296297,
-     "profitfaktor": 0.8450005813373372,
-     "stoerste_fald": 0.23350456703394082,
-     "laengste_tabsraekke": 8,
-     "vaerste_maaned": -0.03922226464332694,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
-    },
-    "tests": {
-     "in_sample": false,
-     "permutation_p": 0.3156843156843157,
-     "permutation": false,
-     "walk_forward": false,
-     "wf_permutation_p": 0.7022977022977023,
-     "wf_permutation": false,
-     "permutationer": 1000,
-     "metode": "faste indstillinger"
-    },
-    "robusthed": 0.6,
-    "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.",
-    "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 32 % af forsøgene (p=0.316) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 70 % af forsøgene (p=0.702)",
+     "et blandet marked klarede sig lige så godt i 1 % af forsøgene (p=0.013) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 71 % af forsøgene (p=0.709)",
      "lange tabsrækker (8) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
      "markedet kan skifte karakter, så fortidens edge forsvinder"
@@ -1176,7 +1178,7 @@
     "in_sample": {
      "netto": -0.4121137807360922,
      "handler": 120,
-     "koebt_og_holdt": -0.21326845329798505
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
      "netto": -0.3519042651988142,
@@ -1186,15 +1188,15 @@
      "stoerste_fald": 0.3718159542443143,
      "laengste_tabsraekke": 17,
      "vaerste_maaned": -0.16876327760239176,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.4975024975024975,
+     "permutation_p": 0.4965034965034965,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.7192807192807192,
+     "wf_permutation_p": 0.7362637362637363,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -1203,8 +1205,8 @@
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 19.",
     "kan_fejle": [
      "kun 73 handler uden for træningsdata – tilfældigheder fylder meget",
-     "et blandet marked klarede sig lige så godt i 50 % af forsøgene (p=0.498) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 72 % af forsøgene (p=0.719)",
+     "et blandet marked klarede sig lige så godt i 50 % af forsøgene (p=0.497) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 74 % af forsøgene (p=0.736)",
      "kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (17) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -1237,7 +1239,7 @@
     "in_sample": {
      "netto": -0.22687041581825143,
      "handler": 107,
-     "koebt_og_holdt": -0.21326845329798505
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
      "netto": -0.3519042651988142,
@@ -1247,15 +1249,15 @@
      "stoerste_fald": 0.3718159542443143,
      "laengste_tabsraekke": 17,
      "vaerste_maaned": -0.16876327760239176,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.8071928071928072,
+     "permutation_p": 0.7982017982017982,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.7192807192807192,
+     "wf_permutation_p": 0.7362637362637363,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -1264,8 +1266,8 @@
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 19.",
     "kan_fejle": [
      "kun 73 handler uden for træningsdata – tilfældigheder fylder meget",
-     "et blandet marked klarede sig lige så godt i 81 % af forsøgene (p=0.807) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 72 % af forsøgene (p=0.719)",
+     "et blandet marked klarede sig lige så godt i 80 % af forsøgene (p=0.798) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 74 % af forsøgene (p=0.736)",
      "kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (17) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -1298,7 +1300,7 @@
     "in_sample": {
      "netto": -0.5177017310725351,
      "handler": 95,
-     "koebt_og_holdt": -0.21326845329798505
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
      "netto": -0.3519042651988142,
@@ -1308,15 +1310,15 @@
      "stoerste_fald": 0.3718159542443143,
      "laengste_tabsraekke": 17,
      "vaerste_maaned": -0.16876327760239176,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.6583416583416584,
+     "permutation_p": 0.6543456543456544,
      "permutation": false,
      "walk_forward": false,
-     "wf_permutation_p": 0.7192807192807192,
+     "wf_permutation_p": 0.7362637362637363,
      "wf_permutation": false,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -1325,8 +1327,8 @@
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 19.",
     "kan_fejle": [
      "kun 73 handler uden for træningsdata – tilfældigheder fylder meget",
-     "et blandet marked klarede sig lige så godt i 66 % af forsøgene (p=0.658) – kan være held",
-     "på usete data klarede blandede markeder sig lige så godt i 72 % af forsøgene (p=0.719)",
+     "et blandet marked klarede sig lige så godt i 65 % af forsøgene (p=0.654) – kan være held",
+     "på usete data klarede blandede markeder sig lige så godt i 74 % af forsøgene (p=0.736)",
      "kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi",
      "lange tabsrækker (17) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
@@ -1359,27 +1361,27 @@
      "stoerrelse": "Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. Data findes kun for de seneste 2 år og de 15 største mønter."
     },
     "in_sample": {
-     "netto": 0.13015979198079353,
-     "handler": 124,
-     "koebt_og_holdt": -0.21326845329798505
+     "netto": 0.13357665083773473,
+     "handler": 125,
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
-     "netto": 0.17856134411460017,
+     "netto": 0.18084702604711367,
      "handler": 303,
      "vinderrate": 0.49174917491749176,
-     "profitfaktor": 1.202536112730014,
+     "profitfaktor": 1.2051286846880935,
      "stoerste_fald": 0.13485235186621228,
      "laengste_tabsraekke": 10,
      "vaerste_maaned": -0.04236479286794341,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": true,
-     "permutation_p": 0.04595404595404595,
+     "permutation_p": 0.03996003996003996,
      "permutation": false,
      "walk_forward": true,
-     "wf_permutation_p": 0.024975024975024976,
+     "wf_permutation_p": 0.03496503496503497,
      "wf_permutation": true,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -1387,8 +1389,8 @@
     "robusthed": 0.75,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 5 % af forsøgene (p=0.046) – kan være held",
-     "walk-forward-permutationen er tæt på grænsen (p=0.025)",
+     "et blandet marked klarede sig lige så godt i 4 % af forsøgene (p=0.040) – kan være held",
+     "walk-forward-permutationen er tæt på grænsen (p=0.035)",
      "lange tabsrækker (10) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
      "markedet kan skifte karakter, så fortidens edge forsvinder"
@@ -1418,27 +1420,27 @@
      "stoerrelse": "Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. Data findes kun for de seneste 2 år og de 15 største mønter."
     },
     "in_sample": {
-     "netto": 0.06745532198796171,
-     "handler": 122,
-     "koebt_og_holdt": -0.21326845329798505
+     "netto": 0.06973322789258918,
+     "handler": 123,
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
-     "netto": 0.17856134411460017,
+     "netto": 0.18084702604711367,
      "handler": 303,
      "vinderrate": 0.49174917491749176,
-     "profitfaktor": 1.202536112730014,
+     "profitfaktor": 1.2051286846880935,
      "stoerste_fald": 0.13485235186621228,
      "laengste_tabsraekke": 10,
      "vaerste_maaned": -0.04236479286794341,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": true,
-     "permutation_p": 0.16783216783216784,
+     "permutation_p": 0.15784215784215785,
      "permutation": false,
      "walk_forward": true,
-     "wf_permutation_p": 0.024975024975024976,
+     "wf_permutation_p": 0.03496503496503497,
      "wf_permutation": true,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -1446,8 +1448,8 @@
     "robusthed": 0.75,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 17 % af forsøgene (p=0.168) – kan være held",
-     "walk-forward-permutationen er tæt på grænsen (p=0.025)",
+     "et blandet marked klarede sig lige så godt i 16 % af forsøgene (p=0.158) – kan være held",
+     "walk-forward-permutationen er tæt på grænsen (p=0.035)",
      "lange tabsrækker (10) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
      "markedet kan skifte karakter, så fortidens edge forsvinder"
@@ -1477,27 +1479,27 @@
      "stoerrelse": "Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. Data findes kun for de seneste 2 år og de 15 største mønter."
     },
     "in_sample": {
-     "netto": 0.0315103325610904,
-     "handler": 141,
-     "koebt_og_holdt": -0.21326845329798505
+     "netto": 0.0349271914180316,
+     "handler": 142,
+     "koebt_og_holdt": -0.1997872861909816
     },
     "walk_forward": {
-     "netto": 0.17856134411460017,
+     "netto": 0.18084702604711367,
      "handler": 303,
      "vinderrate": 0.49174917491749176,
-     "profitfaktor": 1.202536112730014,
+     "profitfaktor": 1.2051286846880935,
      "stoerste_fald": 0.13485235186621228,
      "laengste_tabsraekke": 10,
      "vaerste_maaned": -0.04236479286794341,
-     "koebt_og_holdt": -0.7172227724162654,
-     "koebt_og_holdt_fald": 2.3077325067693764
+     "koebt_og_holdt": -0.7168738020952485,
+     "koebt_og_holdt_fald": 2.307732506769377
     },
     "tests": {
      "in_sample": false,
-     "permutation_p": 0.09490509490509491,
+     "permutation_p": 0.0979020979020979,
      "permutation": false,
      "walk_forward": true,
-     "wf_permutation_p": 0.024975024975024976,
+     "wf_permutation_p": 0.03496503496503497,
      "wf_permutation": true,
      "permutationer": 1000,
      "metode": "faste indstillinger"
@@ -1505,8 +1507,8 @@
     "robusthed": 1.0,
     "advarsel": "Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.",
     "kan_fejle": [
-     "et blandet marked klarede sig lige så godt i 9 % af forsøgene (p=0.095) – kan være held",
-     "walk-forward-permutationen er tæt på grænsen (p=0.025)",
+     "et blandet marked klarede sig lige så godt i 10 % af forsøgene (p=0.098) – kan være held",
+     "walk-forward-permutationen er tæt på grænsen (p=0.035)",
      "lange tabsrækker (10) – Sentinel kan stoppe botten",
      "backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen",
      "markedet kan skifte karakter, så fortidens edge forsvinder"
