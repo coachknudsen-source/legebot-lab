@@ -1,7 +1,7 @@
 # Legebot-laboratoriet – strategikort
 
-Genereret 2026-12-30T11:23Z · data 2022-12-01 til 2026-12-29 (in-sample til 2025-12-22) · kilde: Binance Vision USDT-M futures (15-minutters lys og rigtig funding) som stedfortræder for WEEX · markeder: BTC, ETH, SOL, XRP, ADA, DOGE, LINK, DOT, AVAX, LTC, BCH, ATOM, UNI, AAVE, TRX, BNB, NEAR, FIL, ETC, XLM, ICP, APT, ARB, OP, INJ, SUI, SEI, TIA, HBAR, VET, ALGO, SAND, MANA, AXS, CRV, LDO, RUNE, EGLD, THETA, GALA
-Permutationstest: nat · kørselstid 7532 sek.
+Genereret 2026-12-31T11:51Z · data 2022-12-01 til 2026-12-30 (in-sample til 2025-12-23) · kilde: Binance Vision USDT-M futures (15-minutters lys og rigtig funding) som stedfortræder for WEEX · markeder: BTC, ETH, SOL, XRP, ADA, DOGE, LINK, DOT, AVAX, LTC, BCH, ATOM, UNI, AAVE, TRX, BNB, NEAR, FIL, ETC, XLM, ICP, APT, ARB, OP, INJ, SUI, SEI, TIA, HBAR, VET, ALGO, SAND, MANA, AXS, CRV, LDO, RUNE, EGLD, THETA, GALA
+Permutationstest: nat · kørselstid 9007 sek.
 
 Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel, efter WEEX-gebyrer (maker 0,02 %, taker 0,08 %), prisforskel og funding. Købt og holdt er lige vægtet og kun i de perioder, hvor markedet var i regimet. Porteføljeregel som i botten: højst 3 åbne positioner i samme retning ad gangen på tværs af mønterne.
 
@@ -16,10 +16,10 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Exit:** TP1 ved 1.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (3.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5. BTC-filter: ingen køb, når BTC er bearish, og ingen short, når BTC er bullish.
 - **Resultat uden for træningsdata (walk-forward):** -33.8 % på 572 handler · 31 % vundne · profitfaktor 0.84 · største fald -46.8 % · købt og holdt i regimet +27.2 % (fald -61.9 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.8811, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4775)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.8921, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4915)
 - **Værste måned:** -8.9 % · **længste tabsrække:** 16 · **holder på tværs af indstillinger:** 0 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 18.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 88 % af forsøgene (p=0.881) – kan være held; på usete data klarede blandede markeder sig lige så godt i 48 % af forsøgene (p=0.478); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (16) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 89 % af forsøgene (p=0.892) – kan være held; på usete data klarede blandede markeder sig lige så godt i 49 % af forsøgene (p=0.492); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (16) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 1: Pullback-køb i bullish regime – IKKE BESTÅET · karakter 1/5
 - **Idé:** Køb, når en optrend laver et dyk, der fejer stop under et oplagt bund, og kursen derefter bryder op igen.
@@ -29,10 +29,10 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Exit:** TP1 ved 2.0R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (4.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5. BTC-filter: ingen køb, når BTC er bearish, og ingen short, når BTC er bullish.
 - **Resultat uden for træningsdata (walk-forward):** -33.8 % på 572 handler · 31 % vundne · profitfaktor 0.84 · største fald -46.8 % · købt og holdt i regimet +27.2 % (fald -61.9 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.8192, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4775)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.8332, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4915)
 - **Værste måned:** -8.9 % · **længste tabsrække:** 16 · **holder på tværs af indstillinger:** 0 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 18.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 82 % af forsøgene (p=0.819) – kan være held; på usete data klarede blandede markeder sig lige så godt i 48 % af forsøgene (p=0.478); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (16) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 83 % af forsøgene (p=0.833) – kan være held; på usete data klarede blandede markeder sig lige så godt i 49 % af forsøgene (p=0.492); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (16) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 2: Pullback-køb i bullish regime – IKKE BESTÅET · karakter 1/5
 - **Idé:** Køb, når en optrend laver et dyk, der fejer stop under et oplagt bund, og kursen derefter bryder op igen.
@@ -42,10 +42,10 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Exit:** TP1 ved 1.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (3.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5. BTC-filter: ingen køb, når BTC er bearish, og ingen short, når BTC er bullish.
 - **Resultat uden for træningsdata (walk-forward):** -33.8 % på 572 handler · 31 % vundne · profitfaktor 0.84 · største fald -46.8 % · købt og holdt i regimet +27.2 % (fald -61.9 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.4775, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4775)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.4595, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4915)
 - **Værste måned:** -8.9 % · **længste tabsrække:** 16 · **holder på tværs af indstillinger:** 33 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 18.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 48 % af forsøgene (p=0.478) – kan være held; på usete data klarede blandede markeder sig lige så godt i 48 % af forsøgene (p=0.478); kun 33 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (16) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 46 % af forsøgene (p=0.460) – kan være held; på usete data klarede blandede markeder sig lige så godt i 49 % af forsøgene (p=0.492); kun 33 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (16) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ## Regime: flat
 **Ingen strategi bestod alle 4 tests. Profilen Forsigtig handler ikke her; Normal og Aggressiv handler kun med halv risiko.**
@@ -57,11 +57,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** Bag sweep-lunten + 0.5 × ATR(15 min). Markedsordre (taker-gebyr).
 - **Exit:** TP1 ved 1.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (3.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5.
-- **Resultat uden for træningsdata (walk-forward):** -14.7 % på 278 handler · 29 % vundne · profitfaktor 0.82 · største fald -18.6 % · købt og holdt i regimet -60.4 % (fald -118.9 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.3786, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.8112)
+- **Resultat uden for træningsdata (walk-forward):** -14.7 % på 278 handler · 29 % vundne · profitfaktor 0.82 · største fald -18.6 % · købt og holdt i regimet -59.8 % (fald -118.9 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.3477, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7932)
 - **Værste måned:** -4.8 % · **længste tabsrække:** 13 · **holder på tværs af indstillinger:** 17 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 15.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 38 % af forsøgene (p=0.379) – kan være held; på usete data klarede blandede markeder sig lige så godt i 81 % af forsøgene (p=0.811); kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (13) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 35 % af forsøgene (p=0.348) – kan være held; på usete data klarede blandede markeder sig lige så godt i 79 % af forsøgene (p=0.793); kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (13) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 1: Range-handel i flat regime – IKKE BESTÅET · karakter 1/5
 - **Idé:** Køb ved range-bunden og short ved range-toppen, når et sweep af niveauet bliver afvist.
@@ -70,11 +70,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** Bag sweep-lunten + 0.5 × ATR(15 min). Markedsordre (taker-gebyr).
 - **Exit:** TP1 ved 1.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (3.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5.
-- **Resultat uden for træningsdata (walk-forward):** -14.7 % på 278 handler · 29 % vundne · profitfaktor 0.82 · største fald -18.6 % · købt og holdt i regimet -60.4 % (fald -118.9 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1548, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.8112)
+- **Resultat uden for træningsdata (walk-forward):** -14.7 % på 278 handler · 29 % vundne · profitfaktor 0.82 · største fald -18.6 % · købt og holdt i regimet -59.8 % (fald -118.9 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1628, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7932)
 - **Værste måned:** -4.8 % · **længste tabsrække:** 13 · **holder på tværs af indstillinger:** 33 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 15.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 15 % af forsøgene (p=0.155) – kan være held; på usete data klarede blandede markeder sig lige så godt i 81 % af forsøgene (p=0.811); kun 33 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (13) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 16 % af forsøgene (p=0.163) – kan være held; på usete data klarede blandede markeder sig lige så godt i 79 % af forsøgene (p=0.793); kun 33 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (13) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 2: Range-handel i flat regime – IKKE BESTÅET · karakter 1/5
 - **Idé:** Køb ved range-bunden og short ved range-toppen, når et sweep af niveauet bliver afvist.
@@ -83,11 +83,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** Bag sweep-lunten + 0.5 × ATR(15 min). Markedsordre (taker-gebyr).
 - **Exit:** TP1 ved 1.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (3.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5. BTC-filter: ingen køb, når BTC er bearish, og ingen short, når BTC er bullish.
-- **Resultat uden for træningsdata (walk-forward):** -14.7 % på 278 handler · 29 % vundne · profitfaktor 0.82 · største fald -18.6 % · købt og holdt i regimet -60.4 % (fald -118.9 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.4955, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.8112)
+- **Resultat uden for træningsdata (walk-forward):** -14.7 % på 278 handler · 29 % vundne · profitfaktor 0.82 · største fald -18.6 % · købt og holdt i regimet -59.8 % (fald -118.9 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.4755, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7932)
 - **Værste måned:** -4.8 % · **længste tabsrække:** 13 · **holder på tværs af indstillinger:** 17 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 15.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 50 % af forsøgene (p=0.496) – kan være held; på usete data klarede blandede markeder sig lige så godt i 81 % af forsøgene (p=0.811); kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (13) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 48 % af forsøgene (p=0.476) – kan være held; på usete data klarede blandede markeder sig lige så godt i 79 % af forsøgene (p=0.793); kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (13) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ## Regime: bearish
 **Ingen strategi bestod alle 4 tests. Profilen Forsigtig handler ikke her; Normal og Aggressiv handler kun med halv risiko.**
@@ -99,11 +99,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** Bag sweep-lunten + 1.0 × ATR(15 min). Markedsordre (taker-gebyr).
 - **Exit:** TP1 ved 2.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (5.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5. BTC-filter: ingen køb, når BTC er bearish, og ingen short, når BTC er bullish.
-- **Resultat uden for træningsdata (walk-forward):** -5.2 % på 235 handler · 35 % vundne · profitfaktor 0.93 · største fald -21.7 % · købt og holdt i regimet -46.7 % (fald -109.5 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.0639, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4266)
+- **Resultat uden for træningsdata (walk-forward):** -5.4 % på 235 handler · 35 % vundne · profitfaktor 0.93 · største fald -21.7 % · købt og holdt i regimet -46.0 % (fald -109.5 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.0659, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4276)
 - **Værste måned:** -3.9 % · **længste tabsrække:** 14 · **holder på tværs af indstillinger:** 17 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 16.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 6 % af forsøgene (p=0.064) – kan være held; på usete data klarede blandede markeder sig lige så godt i 43 % af forsøgene (p=0.427); kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (14) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 7 % af forsøgene (p=0.066) – kan være held; på usete data klarede blandede markeder sig lige så godt i 43 % af forsøgene (p=0.428); kun 17 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (14) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 1: Breakdown-short i bearish regime – IKKE BESTÅET · karakter 1/5
 - **Idé:** Short, når en nedtrend laver et hop, der fejer stop over en oplagt top, og kursen derefter bryder ned igen.
@@ -112,11 +112,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** Bag sweep-lunten + 1.0 × ATR(15 min). Markedsordre (taker-gebyr).
 - **Exit:** TP1 ved 1.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (3.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5.
-- **Resultat uden for træningsdata (walk-forward):** -5.2 % på 235 handler · 35 % vundne · profitfaktor 0.93 · største fald -21.7 % · købt og holdt i regimet -46.7 % (fald -109.5 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1928, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4266)
+- **Resultat uden for træningsdata (walk-forward):** -5.4 % på 235 handler · 35 % vundne · profitfaktor 0.93 · største fald -21.7 % · købt og holdt i regimet -46.0 % (fald -109.5 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1848, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4276)
 - **Værste måned:** -3.9 % · **længste tabsrække:** 14 · **holder på tværs af indstillinger:** 43 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 16.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 19 % af forsøgene (p=0.193) – kan være held; på usete data klarede blandede markeder sig lige så godt i 43 % af forsøgene (p=0.427); kun 43 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (14) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 18 % af forsøgene (p=0.185) – kan være held; på usete data klarede blandede markeder sig lige så godt i 43 % af forsøgene (p=0.428); kun 43 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (14) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 2: Breakdown-short i bearish regime – IKKE BESTÅET · karakter 1/5
 - **Idé:** Short, når en nedtrend laver et hop, der fejer stop over en oplagt top, og kursen derefter bryder ned igen.
@@ -125,11 +125,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** Bag sweep-lunten + 1.0 × ATR(15 min). Markedsordre (taker-gebyr).
 - **Exit:** TP1 ved 2.5R med limit-ordre: halvdelen lukkes og stop flyttes til break-even inkl. gebyrer. TP2 ved næste 4H-niveau (5.0R uden niveau).
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. R:R efter gebyr ≥ 2,5.
-- **Resultat uden for træningsdata (walk-forward):** -5.2 % på 235 handler · 35 % vundne · profitfaktor 0.93 · største fald -21.7 % · købt og holdt i regimet -46.7 % (fald -109.5 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.018, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4266)
+- **Resultat uden for træningsdata (walk-forward):** -5.4 % på 235 handler · 35 % vundne · profitfaktor 0.93 · største fald -21.7 % · købt og holdt i regimet -46.0 % (fald -109.5 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.016, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.4276)
 - **Værste måned:** -3.9 % · **længste tabsrække:** 14 · **holder på tværs af indstillinger:** 67 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 16.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 2 % af forsøgene (p=0.018) – kan være held; på usete data klarede blandede markeder sig lige så godt i 43 % af forsøgene (p=0.427); lange tabsrækker (14) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 2 % af forsøgene (p=0.016) – kan være held; på usete data klarede blandede markeder sig lige så godt i 43 % af forsøgene (p=0.428); lange tabsrækker (14) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ## Regime: alle (dagstrend)
 **Ingen strategi bestod alle 4 tests. Profilen Forsigtig handler ikke her; Normal og Aggressiv handler kun med halv risiko.**
@@ -141,11 +141,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 2.0 × ATR(20 dage) fra indgangen. Stoppet følger med trenden for hver dag, der lukker.
 - **Exit:** Når lukkekursen bryder de seneste 20 dages kanal den anden vej, eller stoppet rammes.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position.
-- **Resultat uden for træningsdata (walk-forward):** +12.1 % på 210 handler · 39 % vundne · profitfaktor 1.13 · største fald -21.6 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.031, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.006)
+- **Resultat uden for træningsdata (walk-forward):** +11.7 % på 210 handler · 38 % vundne · profitfaktor 1.13 · største fald -21.6 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.021, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.008)
 - **Værste måned:** -6.0 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 75 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 3 % af forsøgene (p=0.031) – kan være held; lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 2 % af forsøgene (p=0.021) – kan være held; lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 1: Dagstrend (udbrud på dagslys) – IKKE BESTÅET · karakter 3/5
 - **Idé:** Køb, når dagens lukkekurs bryder over de seneste N dages top, og short, når den bryder under bunden. Hold så længe trenden varer.
@@ -154,11 +154,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 2.0 × ATR(20 dage) fra indgangen. Stoppet følger med trenden for hver dag, der lukker.
 - **Exit:** Når lukkekursen bryder de seneste 10 dages kanal den anden vej, eller stoppet rammes.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position.
-- **Resultat uden for træningsdata (walk-forward):** +12.1 % på 210 handler · 39 % vundne · profitfaktor 1.13 · største fald -21.6 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.036, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.006)
+- **Resultat uden for træningsdata (walk-forward):** +11.7 % på 210 handler · 38 % vundne · profitfaktor 1.13 · største fald -21.6 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.026, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.008)
 - **Værste måned:** -6.0 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 75 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 4 % af forsøgene (p=0.036) – kan være held; lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 3 % af forsøgene (p=0.026) – kan være held; lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 2: Dagstrend (udbrud på dagslys) – IKKE BESTÅET · karakter 3/5
 - **Idé:** Køb, når dagens lukkekurs bryder over de seneste N dages top, og short, når den bryder under bunden. Hold så længe trenden varer.
@@ -167,11 +167,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 2.0 × ATR(20 dage) fra indgangen. Stoppet følger med trenden for hver dag, der lukker.
 - **Exit:** Når lukkekursen bryder de seneste 20 dages kanal den anden vej, eller stoppet rammes.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. BTC-filter: ingen køb, når BTC er bearish, og ingen short, når BTC er bullish.
-- **Resultat uden for træningsdata (walk-forward):** +12.1 % på 210 handler · 39 % vundne · profitfaktor 1.13 · største fald -21.6 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.017, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.006)
+- **Resultat uden for træningsdata (walk-forward):** +11.7 % på 210 handler · 38 % vundne · profitfaktor 1.13 · største fald -21.6 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.016, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.008)
 - **Værste måned:** -6.0 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 75 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 2 % af forsøgene (p=0.017) – kan være held; lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 2 % af forsøgene (p=0.016) – kan være held; lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ## Regime: NY IDÉ: ugentlig momentum
 *Ny idé under afprøvning. Legebotten handler den ikke endnu – består den alle 4 tests, skal den bygges ind i botten først.*
@@ -180,41 +180,41 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 ### VINDER: Ugentlig momentum (stærkeste mod svageste) – IKKE BESTÅET · karakter 1/5
 - **Idé:** Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.
 - **Hvorfor edgen findes:** Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger. **Hvem betaler:** Dem, der køber de svage mønter "fordi de er billige", og dem der sælger vinderne for tidligt.
-- **Indgang:** Hver 7. dag: køb de 2 mønter, der er steget mest de seneste 30 dage, og short de 2 svageste. Markedsordre på næste dags åbning.
+- **Indgang:** Hver 14. dag: køb de 2 mønter, der er steget mest de seneste 60 dage, og short de 2 svageste. Markedsordre på næste dags åbning.
 - **Stop:** Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.
-- **Exit:** Efter 7 dage på åbningen.
+- **Exit:** Efter 14 dage på åbningen.
 - **Størrelse:** Testet med 5 % af formuen pr. position.
-- **Resultat uden for træningsdata (walk-forward):** -15.9 % på 328 handler · 46 % vundne · profitfaktor 0.85 · største fald -23.4 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1079, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.6773)
-- **Værste måned:** -3.9 % · **længste tabsrække:** 8 · **holder på tværs af indstillinger:** 60 % af naboerne tjener penge
+- **Resultat uden for træningsdata (walk-forward):** -15.9 % på 328 handler · 46 % vundne · profitfaktor 0.85 · største fald -23.4 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1668, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.6873)
+- **Værste måned:** -3.9 % · **længste tabsrække:** 8 · **holder på tværs af indstillinger:** 50 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 11 % af forsøgene (p=0.108) – kan være held; på usete data klarede blandede markeder sig lige så godt i 68 % af forsøgene (p=0.677); lange tabsrækker (8) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 17 % af forsøgene (p=0.167) – kan være held; på usete data klarede blandede markeder sig lige så godt i 69 % af forsøgene (p=0.687); kun 50 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (8) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 1: Ugentlig momentum (stærkeste mod svageste) – IKKE BESTÅET · karakter 1/5
+- **Idé:** Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.
+- **Hvorfor edgen findes:** Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger. **Hvem betaler:** Dem, der køber de svage mønter "fordi de er billige", og dem der sælger vinderne for tidligt.
+- **Indgang:** Hver 14. dag: køb de 3 mønter, der er steget mest de seneste 60 dage, og short de 3 svageste. Markedsordre på næste dags åbning.
+- **Stop:** Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.
+- **Exit:** Efter 14 dage på åbningen.
+- **Størrelse:** Testet med 5 % af formuen pr. position.
+- **Resultat uden for træningsdata (walk-forward):** -15.9 % på 328 handler · 46 % vundne · profitfaktor 0.85 · største fald -23.4 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1888, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.6873)
+- **Værste måned:** -3.9 % · **længste tabsrække:** 8 · **holder på tværs af indstillinger:** 50 % af naboerne tjener penge
+- **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 19 % af forsøgene (p=0.189) – kan være held; på usete data klarede blandede markeder sig lige så godt i 69 % af forsøgene (p=0.687); kun 50 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (8) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+
+### Udfordrer 2: Ugentlig momentum (stærkeste mod svageste) – IKKE BESTÅET · karakter 1/5
 - **Idé:** Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.
 - **Hvorfor edgen findes:** Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger. **Hvem betaler:** Dem, der køber de svage mønter "fordi de er billige", og dem der sælger vinderne for tidligt.
 - **Indgang:** Hver 7. dag: køb de 3 mønter, der er steget mest de seneste 30 dage, og short de 3 svageste. Markedsordre på næste dags åbning.
 - **Stop:** Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.
 - **Exit:** Efter 7 dage på åbningen.
 - **Størrelse:** Testet med 5 % af formuen pr. position.
-- **Resultat uden for træningsdata (walk-forward):** -15.9 % på 328 handler · 46 % vundne · profitfaktor 0.85 · største fald -23.4 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.3247, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.6773)
+- **Resultat uden for træningsdata (walk-forward):** -15.9 % på 328 handler · 46 % vundne · profitfaktor 0.85 · største fald -23.4 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.3217, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.6873)
 - **Værste måned:** -3.9 % · **længste tabsrække:** 8 · **holder på tværs af indstillinger:** 60 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 32 % af forsøgene (p=0.325) – kan være held; på usete data klarede blandede markeder sig lige så godt i 68 % af forsøgene (p=0.677); lange tabsrækker (8) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
-
-### Udfordrer 2: Ugentlig momentum (stærkeste mod svageste) – IKKE BESTÅET · karakter 1/5
-- **Idé:** Hver uge købes de mønter, der er steget mest de seneste L dage, og (valgfrit) de svageste shortes. Holdes K dage.
-- **Hvorfor edgen findes:** Penge jagter vindere: nyheder, omtale og nye købere spreder sig langsomt fra mønt til mønt, så styrke har tendens til at fortsætte i uger. **Hvem betaler:** Dem, der køber de svage mønter "fordi de er billige", og dem der sælger vinderne for tidligt.
-- **Indgang:** Hver 14. dag: køb de 2 mønter, der er steget mest de seneste 60 dage, og short de 2 svageste. Markedsordre på næste dags åbning.
-- **Stop:** Intet stop – positionerne holdes hele perioden og byttes ved næste skifte.
-- **Exit:** Efter 14 dage på åbningen.
-- **Størrelse:** Testet med 5 % af formuen pr. position.
-- **Resultat uden for træningsdata (walk-forward):** -15.9 % på 328 handler · 46 % vundne · profitfaktor 0.85 · største fald -23.4 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.1808, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.6773)
-- **Værste måned:** -3.9 % · **længste tabsrække:** 8 · **holder på tværs af indstillinger:** 50 % af naboerne tjener penge
-- **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 10.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 18 % af forsøgene (p=0.181) – kan være held; på usete data klarede blandede markeder sig lige så godt i 68 % af forsøgene (p=0.677); kun 50 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (8) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 32 % af forsøgene (p=0.322) – kan være held; på usete data klarede blandede markeder sig lige så godt i 69 % af forsøgene (p=0.687); lange tabsrækker (8) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ## Regime: NY IDÉ: funding-short
 *Ny idé under afprøvning. Legebotten handler den ikke endnu – består den alle 4 tests, skal den bygges ind i botten først.*
@@ -227,11 +227,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 2.0 × ATR(20 dage) over indgangen.
 - **Exit:** Efter 3 dage på åbningen, eller når stoppet rammes. Shorten modtager funding imens.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position.
-- **Resultat uden for træningsdata (walk-forward):** -35.2 % på 73 handler · 32 % vundne · profitfaktor 0.18 · største fald -37.2 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.5035, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7493)
+- **Resultat uden for træningsdata (walk-forward):** -35.2 % på 73 handler · 32 % vundne · profitfaktor 0.18 · største fald -37.2 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.5215, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7183)
 - **Værste måned:** -16.9 % · **længste tabsrække:** 17 · **holder på tværs af indstillinger:** 0 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 19.
-- **HVORFOR DET KAN FEJLE:** kun 73 handler uden for træningsdata – tilfældigheder fylder meget; et blandet marked klarede sig lige så godt i 50 % af forsøgene (p=0.503) – kan være held; på usete data klarede blandede markeder sig lige så godt i 75 % af forsøgene (p=0.749); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (17) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** kun 73 handler uden for træningsdata – tilfældigheder fylder meget; et blandet marked klarede sig lige så godt i 52 % af forsøgene (p=0.521) – kan være held; på usete data klarede blandede markeder sig lige så godt i 72 % af forsøgene (p=0.718); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (17) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 1: Funding-short (short når lange betaler dyrt) – IKKE BESTÅET · karakter 1/5
 - **Idé:** Når funding har været ekstremt høj i et par dage, shortes mønten. Shorten modtager funding, mens den holdes.
@@ -240,11 +240,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 3.0 × ATR(20 dage) over indgangen.
 - **Exit:** Efter 3 dage på åbningen, eller når stoppet rammes. Shorten modtager funding imens.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position.
-- **Resultat uden for træningsdata (walk-forward):** -35.2 % på 73 handler · 32 % vundne · profitfaktor 0.18 · største fald -37.2 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.7952, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7493)
+- **Resultat uden for træningsdata (walk-forward):** -35.2 % på 73 handler · 32 % vundne · profitfaktor 0.18 · største fald -37.2 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.8042, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7183)
 - **Værste måned:** -16.9 % · **længste tabsrække:** 17 · **holder på tværs af indstillinger:** 0 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 19.
-- **HVORFOR DET KAN FEJLE:** kun 73 handler uden for træningsdata – tilfældigheder fylder meget; et blandet marked klarede sig lige så godt i 80 % af forsøgene (p=0.795) – kan være held; på usete data klarede blandede markeder sig lige så godt i 75 % af forsøgene (p=0.749); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (17) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** kun 73 handler uden for træningsdata – tilfældigheder fylder meget; et blandet marked klarede sig lige så godt i 80 % af forsøgene (p=0.804) – kan være held; på usete data klarede blandede markeder sig lige så godt i 72 % af forsøgene (p=0.718); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (17) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 2: Funding-short (short når lange betaler dyrt) – IKKE BESTÅET · karakter 1/5
 - **Idé:** Når funding har været ekstremt høj i et par dage, shortes mønten. Shorten modtager funding, mens den holdes.
@@ -253,11 +253,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 2.0 × ATR(20 dage) over indgangen.
 - **Exit:** Efter 7 dage på åbningen, eller når stoppet rammes. Shorten modtager funding imens.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position.
-- **Resultat uden for træningsdata (walk-forward):** -35.2 % på 73 handler · 32 % vundne · profitfaktor 0.18 · største fald -37.2 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.6384, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7493)
+- **Resultat uden for træningsdata (walk-forward):** -35.2 % på 73 handler · 32 % vundne · profitfaktor 0.18 · største fald -37.2 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.6434, 1000 stk., faste indstillinger) · walk-forward ✘ · walk-forward-permutation ✘ (p=0.7183)
 - **Værste måned:** -16.9 % · **længste tabsrække:** 17 · **holder på tværs af indstillinger:** 0 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 19.
-- **HVORFOR DET KAN FEJLE:** kun 73 handler uden for træningsdata – tilfældigheder fylder meget; et blandet marked klarede sig lige så godt i 64 % af forsøgene (p=0.638) – kan være held; på usete data klarede blandede markeder sig lige så godt i 75 % af forsøgene (p=0.749); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (17) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** kun 73 handler uden for træningsdata – tilfældigheder fylder meget; et blandet marked klarede sig lige så godt i 64 % af forsøgene (p=0.643) – kan være held; på usete data klarede blandede markeder sig lige så godt i 72 % af forsøgene (p=0.718); kun 0 % af nabo-indstillingerne tjener penge – kan være én heldig værdi; lange tabsrækker (17) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ## Regime: NY IDÉ: trængsel (open interest og long/short)
 *Ny idé under afprøvning. Legebotten handler den ikke endnu – består den alle 4 tests, skal den bygges ind i botten først.*
@@ -270,11 +270,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 2.0 × ATR(20 dage) fra indgangen.
 - **Exit:** Efter 7 dage på åbningen, eller når stoppet rammes.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. Data findes kun for de seneste 2 år og de 15 største mønter.
-- **Resultat uden for træningsdata (walk-forward):** +15.2 % på 304 handler · 49 % vundne · profitfaktor 1.19 · største fald -13.5 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✔ · permutation ✘ (p=0.037, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.039)
-- **Værste måned:** -4.5 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 100 % af naboerne tjener penge
+- **Resultat uden for træningsdata (walk-forward):** +15.8 % på 298 handler · 49 % vundne · profitfaktor 1.19 · største fald -13.8 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✔ · permutation ✘ (p=0.0519, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.031)
+- **Værste måned:** -4.2 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 100 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 4 % af forsøgene (p=0.037) – kan være held; walk-forward-permutationen er tæt på grænsen (p=0.039); lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 5 % af forsøgene (p=0.052) – kan være held; walk-forward-permutationen er tæt på grænsen (p=0.031); lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 1: Trængsel (mod de gearede) – IKKE BESTÅET · karakter 3/5
 - **Idé:** Når usædvanligt mange konti er long (long/short-forhold i top 5–10 % af de seneste 90 dage) og open interest stiger, shortes mønten – og omvendt, når usædvanligt mange er short.
@@ -283,11 +283,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 3.0 × ATR(20 dage) fra indgangen.
 - **Exit:** Efter 7 dage på åbningen, eller når stoppet rammes.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. Data findes kun for de seneste 2 år og de 15 største mønter.
-- **Resultat uden for træningsdata (walk-forward):** +15.2 % på 304 handler · 49 % vundne · profitfaktor 1.19 · største fald -13.5 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✔ · permutation ✘ (p=0.1259, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.039)
-- **Værste måned:** -4.5 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 100 % af naboerne tjener penge
+- **Resultat uden for træningsdata (walk-forward):** +15.8 % på 298 handler · 49 % vundne · profitfaktor 1.19 · største fald -13.8 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✔ · permutation ✘ (p=0.1469, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.031)
+- **Værste måned:** -4.2 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 75 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 13 % af forsøgene (p=0.126) – kan være held; walk-forward-permutationen er tæt på grænsen (p=0.039); lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 15 % af forsøgene (p=0.147) – kan være held; walk-forward-permutationen er tæt på grænsen (p=0.031); lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ### Udfordrer 2: Trængsel (mod de gearede) – IKKE BESTÅET · karakter 3/5
 - **Idé:** Når usædvanligt mange konti er long (long/short-forhold i top 5–10 % af de seneste 90 dage) og open interest stiger, shortes mønten – og omvendt, når usædvanligt mange er short.
@@ -296,11 +296,11 @@ Afkast er summen af handlernes resultat i % af formuen med 1 % risiko pr. handel
 - **Stop:** 2.0 × ATR(20 dage) fra indgangen.
 - **Exit:** Efter 7 dage på åbningen, eller når stoppet rammes.
 - **Størrelse:** Styres af brugerens profil i botten (risiko pr. handel, maks. pr. position, dagsmål og tabsgrænse). Testet med 1 % risiko og højst 20 % pr. position. Data findes kun for de seneste 2 år og de 15 største mønter.
-- **Resultat uden for træningsdata (walk-forward):** +15.2 % på 304 handler · 49 % vundne · profitfaktor 1.19 · største fald -13.5 % · købt og holdt i regimet -73.2 % (fald -230.8 %)
-- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.0649, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.039)
-- **Værste måned:** -4.5 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 100 % af naboerne tjener penge
+- **Resultat uden for træningsdata (walk-forward):** +15.8 % på 298 handler · 49 % vundne · profitfaktor 1.19 · største fald -13.8 % · købt og holdt i regimet -72.3 % (fald -230.8 %)
+- **De 4 tests:** in-sample ✘ · permutation ✘ (p=0.05, 1000 stk., faste indstillinger) · walk-forward ✔ · walk-forward-permutation ✔ (p=0.031)
+- **Værste måned:** -4.2 % · **længste tabsrække:** 10 · **holder på tværs af indstillinger:** 100 % af naboerne tjener penge
 - **Første advarselstegn:** Papirhandlen ligger under nul 3 uger i træk, eller den længste tabsrække overstiger 12.
-- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 6 % af forsøgene (p=0.065) – kan være held; walk-forward-permutationen er tæt på grænsen (p=0.039); lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
+- **HVORFOR DET KAN FEJLE:** et blandet marked klarede sig lige så godt i 5 % af forsøgene (p=0.050) – kan være held; walk-forward-permutationen er tæt på grænsen (p=0.031); lange tabsrækker (10) – Sentinel kan stoppe botten; backtesten bruger Binance-kurser som stedfortræder for WEEX, og limit-ordrer antages fyldt, så snart kursen rører prisen; markedet kan skifte karakter, så fortidens edge forsvinder.
 
 ## Sidste tjek før en vinder kåres
 - Vinder den på data, den aldrig har set? → walk-forward-testen.
